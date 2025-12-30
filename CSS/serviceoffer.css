@@ -1,0 +1,297 @@
+/* Basic Reset and Font */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f2f5f9; /* Softer, professional light grey background */
+    box-sizing: border-box;
+}
+
+/* The outer container in your HTML that wraps the logo and the signup panel */
+.relative { /* Assuming this is your .signup-page-container or similar wrapper */
+    position: relative;
+    width: 100%;
+    max-width: 700px; /* Adjusted to be more compact as per your request */
+    background-color: #FFFFFF; /* Main background of the whole white card */
+    border-radius: 1rem; /* More pronounced rounded corners for a modern feel */
+    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 15px -3px rgba(0, 0, 0, 0.08); /* Deeper, softer shadow */
+    padding: 2rem; /* Adjusted padding inside the main card for compactness */
+    display: flex;
+    flex-direction: row; /* Desktop layout: logo on left, form on right */
+    align-items: center; /* Align items vertically in the center */
+    gap: 2rem; /* Adjusted space between logo and form panel for compactness */
+    overflow: hidden; /* Ensures shadows and rounded corners are clean */
+}
+
+/* Close button styling (assuming it's an absolute positioned element) */
+.absolute { /* Assuming this targets your close button */
+    position: absolute;
+    top: 1rem; /* Adjusted position for compactness */
+    left: 1rem; /* Adjusted position for compactness */
+    font-size: 2.2rem; /* Slightly smaller X */
+    color: #6b7280; /* Tailwind gray-500 for a softer look */
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.2s ease-in-out; /* Smooth transition on hover */
+    z-index: 10; /* Ensure it's above other content */
+}
+
+.absolute:hover {
+    color: #4b5563; /* Darker gray on hover */
+}
+
+/* Left Side: SwapTayo Logo container */
+.flex-shrink-0 { /* Assuming this is the div wrapping the logo */
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 180px; /* Adjusted width for a more compact logo container */
+    height: 180px; /* Adjusted height for a more compact logo container */
+    border-radius: 50%; /* Make the logo container circular */
+    border: 3px solid #34d399; /* Vibrant green border (Tailwind green-400/500) */
+    background-color: #eaf8f0; /* Softer light green background for the logo circle */
+    overflow: hidden; /* Ensure logo image stays within circle */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Subtle shadow for the logo container */
+}
+
+.logo { /* The img tag itself */
+    width: 100%; /* Make logo fill its container */
+    height: 100%;
+    object-fit: contain; /* Ensure logo scales down without cropping */
+    /* To fix the 'doubled' look, ensure your actual logo image asset
+       does NOT have any transparent padding or border within the image file itself.
+       If it does, you might need to crop the image file tighter.
+       The CSS below is generally good for containing a logo.
+       If the issue persists, it's likely the image asset itself. */
+    display: block; /* Ensures no extra space below the image */
+}
+
+/* Right Side: Service Selection Form Panel */
+.flex-grow { /* This element acts as the right side, holding the signup panel */
+    flex-grow: 1; /* Allows it to take remaining space */
+    width: auto; /* Allow width to be determined by flex-grow */
+    max-width: 400px; /* Constrain max width for form content on larger screens for compactness */
+}
+
+/* Main Sign-Up Panel Styling */
+.signup-panel {
+    background-color: #f8fff8; /* Very light green background, consistent with sign-up form */
+    border: 1px solid #c8e6d9; /* Softer green border, consistent with sign-up form */
+    border-radius: 0.75rem; /* More rounded corners, consistent with sign-up form */
+    padding: 2rem; /* Adjusted padding for compactness */
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* Subtle inner shadow */
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+h1 { /* "SIGN UP" text */
+    font-size: 2.2rem; /* Adjusted font size for compactness */
+    color: #2c3e50; /* Darker, more professional blue-gray */
+    margin-bottom: 0.8rem; /* Adjusted margin */
+    font-weight: 800; /* Extra bold */
+    letter-spacing: -0.025em; /* Tighter letter spacing for professionalism */
+    text-transform: uppercase;
+}
+
+p { /* Question text "What service you're looking for?" */
+    font-size: 1rem; /* Adjusted font size for compactness */
+    color: #4a5568; /* Gray-700 for softer look */
+    margin-bottom: 1.8rem; /* Adjusted margin */
+    font-weight: 600; /* Semi-bold */
+}
+
+/* Service Buttons Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Auto-fit for better responsiveness, smaller minmax */
+    gap: 0.8rem; /* Adjusted spacing between buttons for compactness */
+    margin-bottom: 2rem; /* Adjusted space before navigation buttons */
+}
+
+/* Individual Service Button Styling - Oblong shape and states */
+.service-button {
+    background-color: #FFFFFF; /* White background for unselected */
+    border: 1px solid #d1d5db; /* Light grey border (Tailwind gray-300) */
+    border-radius: 9999px; /* Pill-shaped */
+    padding: 0.7rem 1rem; /* Adjusted padding for compactness */
+    font-size: 0.95rem; /* Adjusted font size for compactness */
+    font-weight: 500; /* Medium weight */
+    color: #374151; /* Darker grey text (Tailwind gray-700) */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out; /* Smooth transitions */
+    outline: none;
+    text-align: center;
+    min-height: 50px; /* Adjusted consistent button height for compactness */
+    display: flex; /* Use flexbox for vertical centering */
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* Subtle shadow */
+    white-space: nowrap; /* Prevent text wrapping */
+    overflow: hidden; /* Hide overflow text */
+    text-overflow: ellipsis; /* Add ellipsis for overflow text */
+}
+
+.service-button:hover {
+    background-color: #f9fafb; /* Very light gray on hover */
+    border-color: #a7f3d0; /* Light green border on hover */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08); /* Slightly more prominent shadow on hover */
+}
+
+/* Styling for SELECTED Service Buttons */
+.service-button.service-btn-selected { /* Targets the class added by JS */
+    background-color: #eaf8f0; /* Softer light green when selected */
+    border: 1px solid #10b981; /* Brand green border */
+    color: #065f46; /* Dark green text when selected */
+    font-weight: 600; /* Bolder text when selected */
+    box-shadow: 0 2px 5px rgba(16, 185, 129, 0.2); /* Greenish shadow for selected */
+}
+
+/* Navigation Buttons (SKIP/NEXT) */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between; /* Spreads buttons to edges */
+    width: 100%;
+    max-width: 400px; /* Adjusted max-width for more balanced spacing and compactness */
+    margin: 0 auto; /* Center the button container */
+    padding: 0 0.8rem; /* Adjusted padding */
+    box-sizing: border-box;
+}
+
+.nav-button {
+    background-color: #10b981; /* Brand green */
+    color: white;
+    border: none; /* No border for main buttons */
+    border-radius: 0.75rem; /* More rounded corners */
+    padding: 0.8rem 2rem; /* Adjusted padding for compactness */
+    font-size: 1rem; /* Adjusted font size */
+    font-weight: 700; /* Bold */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transitions */
+    text-transform: uppercase;
+    min-width: 120px; /* Adjusted minimum width for compactness */
+    text-align: center;
+    box-shadow: 0 8px 15px -3px rgba(16, 185, 129, 0.3), 0 4px 6px -2px rgba(16, 185, 129, 0.15); /* Prominent, green-tinted shadow */
+}
+
+.nav-button:hover {
+    background-color: #059669; /* Darker green on hover */
+    transform: translateY(-3px); /* Subtle lift effect */
+    box-shadow: 0 12px 20px -4px rgba(16, 185, 129, 0.4), 0 6px 8px -3px rgba(16, 185, 129, 0.2); /* Enhanced shadow on hover */
+}
+
+.nav-button:active {
+    background-color: #047857; /* Even darker green on click */
+    transform: translateY(0); /* Reset lift effect */
+    box-shadow: 0 4px 8px -2px rgba(16, 185, 129, 0.2), 0 2px 4px -1px rgba(16, 185, 129, 0.1); /* Reduced shadow on active */
+}
+
+/* Specific styling for the SKIP button if it needs to be different */
+#skipBtn { /* Assuming your skip button has this ID */
+    background-color: #e0e7eb; /* Light gray for skip */
+    color: #4a5568; /* Dark gray text */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+#skipBtn:hover {
+    background-color: #d1d5db; /* Darker gray on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+#skipBtn:active {
+    background-color: #9ca3af;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .relative { /* Main content wrapper */
+        flex-direction: column; /* Stack logo and panel */
+        align-items: center;
+        padding: 1.25rem; /* Adjusted padding */
+        max-width: 480px; /* Adjusted max-width for tablet portrait */
+        gap: 1.25rem; /* Adjusted gap */
+    }
+    .flex-shrink-0 { /* Logo container */
+        width: 140px; /* Adjusted size */
+        height: 140px; /* Adjusted size */
+    }
+    .signup-panel {
+        padding: 1.5rem 1.25rem; /* Adjusted padding */
+    }
+    h1 {
+        font-size: 2rem; /* Adjusted font size */
+    }
+    p {
+        font-size: 0.95rem; /* Adjusted font size */
+        margin-bottom: 1.25rem; /* Adjusted margin */
+    }
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Further reduced minmax */
+        gap: 0.6rem; /* Adjusted gap */
+    }
+    .service-button {
+        font-size: 0.85rem; /* Adjusted font size */
+        padding: 0.5rem 0.8rem; /* Adjusted padding */
+        min-height: 45px; /* Adjusted min-height */
+    }
+    .navigation-buttons {
+        max-width: 100%;
+        padding: 0;
+    }
+    .nav-button {
+        padding: 0.6rem 1.2rem; /* Adjusted padding */
+        font-size: 0.95rem; /* Adjusted font size */
+        min-width: 100px; /* Adjusted min-width */
+    }
+}
+
+@media (max-width: 480px) {
+    .relative { /* Main content wrapper */
+        padding: 0.8rem; /* Adjusted padding */
+        max-width: 320px; /* Even narrower for mobile */
+    }
+    .flex-shrink-0 { /* Logo container */
+        width: 100px; /* Adjusted size */
+        height: 100px; /* Adjusted size */
+    }
+    .signup-panel {
+        padding: 1.2rem 0.8rem; /* Adjusted padding */
+    }
+    h1 {
+        font-size: 1.5rem; /* Adjusted font size */
+    }
+    p {
+        font-size: 0.85rem; /* Adjusted font size */
+        margin-bottom: 1rem; /* Adjusted margin */
+    }
+    .services-grid {
+        grid-template-columns: 1fr; /* Stack buttons on very small screens */
+        gap: 0.5rem; /* Adjusted gap */
+    }
+    .navigation-buttons {
+        flex-direction: column;
+        gap: 0.6rem; /* Adjusted gap */
+        max-width: 180px; /* Adjusted max-width */
+    }
+    .nav-button {
+        width: 100%; /* Make them full width when stacked */
+        padding: 0.5rem 1rem; /* Adjusted padding */
+        font-size: 0.85rem; /* Adjusted font size */
+    }
+    .absolute {
+        top: 0.6rem; /* Adjusted position */
+        left: 0.6rem; /* Adjusted position */
+        font-size: 1.6rem; /* Adjusted font size */
+    }
+}

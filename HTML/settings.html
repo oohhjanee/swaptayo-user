@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwapTayo - Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+     <link rel="stylesheet" href="../CSS/settingsGlobal.css"> 
+    <link rel="stylesheet" href="../CSS/settings.css"> 
+
+</head>
+<body class="font-['Inter']">
+
+<header class="top-nav">
+    <div class="logo-area">
+        <a href="../HTML/homepage.html">
+  <img src="../IMAGE/logo.png" alt="SwapTayo Logo" class="header-logo cursor-pointer">
+</a>
+        
+        <a href="../HTML/homepage.html" class="app-name">Home</a> 
+    </div>
+
+     <div class="nav-icons">
+    <div class="profile-dropdown-container">
+        <!-- Pinalitan ko yung i-tag ng div -->
+        <div class="user-icon"></div>
+
+        <div class="dropdown-menu hidden" id="profile-dropdown-menu">
+            <a href="../HTML/profile.html" class="dropdown-item">
+                <i class="fas fa-user icon"></i> Profile
+            </a>
+
+                        <a href="../HTML/settings.html" class="dropdown-item">
+                            <i class="fas fa-cog icon"></i> Setting
+                        </a>
+                        <a href="../HTML/tradeActivity.html" class="dropdown-item">
+                            <i class="fas fa-handshake icon"></i> Trade Activity
+                        </a>
+
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt icon"></i> Logout
+                        </a>
+                    </div>
+                </div>
+<a href="../HTML/message.html" class="icon-button relative" id="message-icon-link">
+    <i class="fas fa-envelope nav-icon"></i>
+    <span id="messageBadgeSettings"
+          class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+    </span>
+</a>
+
+<a href="../HTML/notifications.html" class="icon-wrapper relative">
+    <i class="fas fa-bell nav-icon"></i>
+    <span id="notifBadgeSettings"
+          class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+    </span>
+</a>
+
+
+</header>
+
+<div class="main-content-area"> 
+    <div class="settings-content-wrapper">
+        <aside class="settings-sidebar">
+            <h2 class="sidebar-title">Setting</h2>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-item" data-section="edit-profile">Edit profile</a>
+                <a href="#" class="sidebar-item active" data-section="your-looking-for">Services</a>
+                <a href="#" class="sidebar-item" data-section="verify-account">Verify your account</a>
+                <a href="#" class="sidebar-item" data-section="change-password">Change password</a>
+               
+            </nav>
+        </aside>
+
+        <main class="settings-main-content">
+       <section id="edit-profile-section" class="settings-section hidden">
+    <h1 class="page-main-title">Edit profile</h1>
+    <form id="edit-profile-form" method="POST" class="edit-profile-card">
+
+        <div class="profile-images-section">
+            <div class="profile-picture-upload">
+                <img id="profile-pic-preview" src="https://via.placeholder.com/150/EEEEEE/888888?text=Profile" alt="Profile Picture" class="rounded-full w-24 h-24 object-cover cursor-pointer border-2 border-gray-300">
+                <input type="file" id="profile-pic-upload" name="profile_picture" accept="image/*" class="hidden">
+                <label for="profile-pic-upload" class="upload-overlay">
+                    <i class="fas fa-camera text-xl"></i>
+                </label>
+            </div>
+
+            <div class="service-banner-upload">
+                <img id="banner-preview" src="https://via.placeholder.com/400x180/EEEEEE/888888?text=Service+Banner" alt="Service Banner" class="w-full h-32 object-cover rounded-md cursor-pointer border-2 border-gray-300">
+                <input type="file" id="banner-upload" name="service_banner" accept="image/*" class="hidden">
+                <label for="banner-upload" class="add-banner-button">
+                    <i class="fas fa-camera mr-2"></i> Add a service Banner
+                </label>
+            </div>
+        </div>
+
+        <div class="vacation-toggle-section">
+            <span class="vacation-text">On vacation</span>
+            <label class="switch">
+                <input type="checkbox" id="vacation-mode-toggle" name="vacation_mode" value="1">
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+           <div class="user-details-inputs">
+            <div class="input-group">
+                <label for="first-name-input" class="input-label">First Name</label>
+                <input type="text" id="first-name-input" name="first_name" class="text-input" placeholder="Enter your first name">
+            </div>
+
+            <div class="input-group">
+                <label for="last-name-input" class="input-label">Last Name</label>
+                <input type="text" id="last-name-input" name="last_name" class="text-input" placeholder="Enter your last name">
+            </div>
+
+     <div class="input-group">
+  <label for="bio" class="input-label">Bio (max 150 chars)</label>
+  <textarea 
+      id="bio" 
+      name="bio" 
+      maxlength="150" 
+      rows="3" 
+      class="textarea-input" 
+      placeholder="Write something about yourself..."></textarea>
+</div>
+
+
+ <div>
+        <label for="province" class="block text-sm font-medium text-gray-700 mb-1">Province</label>
+        <select id="province" name="province" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Select Province</option>
+        </select>
+        <p id="provinceError" class="text-red-500 text-xs mt-1"></p>
+    </div>
+
+    <!-- City -->
+    <div>
+        <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+        <select id="city" name="city" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Select City</option>
+        </select>
+        <p id="cityError" class="text-red-500 text-xs mt-1"></p>
+    </div>
+
+    <!-- Barangay -->
+    <div>
+        <label for="barangay" class="block text-gray-700 text-sm font-semibold mb-1">Barangay</label>
+        <select id="barangay" name="barangay" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Select Barangay</option>
+        </select>
+        <p id="barangayError" class="text-red-500 text-xs mt-1"></p>
+    </div>
+</div>
+
+
+        <!-- Item swap -->
+        <div class="item-swap-section">
+            <label for="item_you_can_give" class="input-label">Item you can give</label>
+            <textarea id="item_you_can_give" name="item_you_can_give" class="textarea-input" placeholder="Enter the item you can give"></textarea>
+        </div>
+
+        <!-- ✅ Close the form here -->
+        <button type="submit" class="save-button mt-8">Save</button>
+    </form>
+</section>
+
+<section id="verify-account-section" class="settings-section hidden">
+  <h1 class="page-main-title">Verify your account</h1>
+  <p class="text-gray-600">
+    This section will allow you to verify your account for enhanced security features.
+  </p>
+
+  <!-- ================================================== -->
+  <!-- 🔹 GATE 1 — ID Upload & Extraction -->
+  <!-- ================================================== -->
+  <div id="gate1-section">
+    <form id="gate1-form" method="POST" enctype="multipart/form-data">
+      <label for="id_type" class="block text-gray-700 mb-2">Select ID Type:</label>
+      <select
+        name="id_type"
+        id="id_type"
+        class="border border-gray-300 rounded-md px-3 py-2 mb-3 w-full"
+        required
+      >
+        <option value="">-- Select ID Type --</option>
+        <option value="PhilHealth">PhilHealth</option>
+        <option value="Driver's License">Driver's License</option>
+      </select>
+
+      <label>ID Image:</label>
+      <input type="file" id="id_image" name="id_image" accept="image/*" required />
+
+      <button type="button" id="upload-id-btn" class="save-button mt-3">Upload ID</button>
+    </form>
+
+    <p id="gate1-status-message" class="text-sm mt-2 hidden"></p>
+    <!--<p ✅ Extraction successful! Proceed to Gate 2.></p>---> 
+  </div>
+
+  <!-- ================================================== -->
+  <!-- 🔹 GATE 2 — Extracted Fields + Face Verification -->
+  <!-- ================================================== -->
+  <div
+    id="gate2-section"
+    class="hidden mt-6 border-t border-gray-300 pt-4"
+  >
+    <form id="gate2-form" method="POST" enctype="multipart/form-data">
+      <h2 class="text-lg font-semibold text-gray-700 mb-3">
+        Gate 2: Verify Extracted Details
+      </h2>
+
+      <!-- PHILHEALTH FIELDS -->
+      <div id="philhealth-fields" class="hidden space-y-2">
+        <label>PhilHealth Number:</label>
+        <input id="ocr-philhealth-number" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Last Name:</label>
+        <input id="ocr-ph-last-name" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>First Name:</label>
+        <input id="ocr-ph-first-name" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Middle Name:</label>
+        <input id="ocr-ph-middle-name" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Birthdate:</label>
+        <input id="ocr-ph-birthdate" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Address:</label>
+        <textarea id="ocr-ph-address" class="border px-2 py-1 w-full" editable-input></textarea>
+      </div>
+
+      <!-- DRIVER'S LICENSE FIELDS -->
+      <div id="dl-fields" class="hidden space-y-2">
+        <label>Last Name:</label>
+        <input id="ocr-dl-last-name" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>First Name:</label>
+        <input id="ocr-dl-first-name" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Middle Name:</label>
+        <input id="ocr-dl-middle-name" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Nationality:</label>
+        <input id="ocr-dl-nationality" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Sex:</label>
+        <input id="ocr-dl-sex" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Birthdate:</label>
+        <input id="ocr-dl-birthdate" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Weight (kg):</label>
+        <input id="ocr-dl-weight" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Height (m):</label>
+        <input id="ocr-dl-height" type="text" class="border px-2 py-1 w-full" editable-input />
+        <label>Address:</label>
+        <textarea id="ocr-dl-address" class="border px-2 py-1 w-full" editable-input></textarea>
+        <label>License No:</label>
+        <input id="ocr-dl-license-no" type="text" class="border px-2 py-1 w-full" editable-input />
+      </div>
+
+      <!-- FACE VERIFICATION 
+      <hr class="my-4" />
+      <h4 class="font-semibold mb-2">Face Verification</h4>
+
+      <label>Upload Selfie Image:</label>
+      <input type="file" id="selfie_image" name="selfie_image" accept="image/*" class="mb-3" />
+
+      <label>Or Record 3s Video:</label>
+      <button type="button" id="start-video" class="save-button mb-2">Record 3s</button>
+
+      <video
+        id="preview"
+        autoplay
+        muted
+        class="rounded border"
+        style="width: 240px; height: 180px; display: none;"
+      ></video> -->
+
+      <button id="submit-verification-btn" type="button" class="save-button mt-3">
+         Submit Verification
+    </button>
+
+
+      <div id="verify-status-message" class="text-green-600 mt-3 hidden text-sm"></div>
+    </form>
+  </div>
+</section>
+
+<section id="change-password-section" class="settings-section hidden">
+    <h1 class="page-main-title">Change password</h1>
+    <div class="password-change-card space-y-4">
+
+        <!-- Old Password -->
+        <div class="password-input-container relative flex items-center">
+            <input type="password" id="old-password-input" class="text-input w-full pr-10" placeholder="Enter your old password">
+            <i class="fas fa-eye-slash toggle-password absolute right-3 cursor-pointer text-gray-500"></i>
+        </div>
+
+        <!-- New Password -->
+       <div class="password-input-container relative flex items-center">
+            <input type="password" id="new-password-input" class="text-input w-full pr-10" placeholder="Enter your new password">
+            <i class="fas fa-eye-slash toggle-password absolute right-3 cursor-pointer text-gray-500"></i>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="password-input-container relative flex items-center">
+            <input type="password" id="confirm-password-input" class="text-input w-full pr-10" placeholder="Confirm your new password">
+            <i class="fas fa-eye-slash toggle-password absolute right-3 cursor-pointer text-gray-500"></i>
+        </div>
+
+        <div class="password-requirements">
+            <p class="requirements-title">Password must:</p>
+            <ul>
+                <li id="req-length" class="requirement-item invalid">Be at least 12 characters long</li>
+                <li id="req-uppercase" class="requirement-item invalid">Include at least 1 uppercase letter</li>
+                <li id="req-lowercase" class="requirement-item invalid">Include at least 1 lowercase letter</li>
+                <li id="req-number" class="requirement-item invalid">Include at least 1 number</li>
+                <li id="req-special" class="requirement-item invalid">Include at least 1 special character (e.g., !@#$%^&*)</li>
+            </ul>
+        </div>
+
+      <a href="../HTML/login.html#forgot-password" id="forgotPasswordBtnSettings" class="text-blue-600 hover:underline self-end">
+    Forgot Password?
+</a>
+
+        <button class="save-button mt-4" id="save-password-button">Save</button>
+    </div>
+</section>
+
+            
+             <section id="your-looking-for-section" class="settings-section">
+                <h1 class="page-main-title">Your looking for</h1>
+                <div class="container">
+                    <h2>Services your needed</h2>
+                    <div id="services-looking-for-container" class="services-container tags-wrapper">
+                        <button class="add-service-button" data-type="looking-for">+</button>
+                    </div>
+
+                    <h2>Services offerred</h2>
+                    <div id="services-can-offer-container" class="services-container tags-wrapper">
+                        <button class="add-service-button" data-type="can-offer">+</button>
+                    </div>
+                </div>
+                <button id="save-services-button" class="save-button mt-8">Save Changes</button> 
+
+    <!-- Confirmation message -->
+    <div id="confirmation-message" class="hidden text-green-600 mt-2">
+        Changes saved successfully!
+    </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div id="service-selection-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Select Services</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="service-options-grid">
+                </div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-save-button">Add Selected Services</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==================================================
+// 🔹 GATE 1 — Upload ID & Extract Data
+// ==================================================
+document.getElementById("upload-id-btn").addEventListener("click", async () => {
+  const userId = sessionStorage.getItem("userId");
+  const idType = document.getElementById("id_type").value;
+  const idImage = document.getElementById("id_image").files[0];
+  const gate1Status = document.getElementById("gate1-status-message");
+
+  if (!userId) return alert("User not logged in.");
+  if (!idType) return alert("Please select an ID type.");
+  if (!idImage) return alert("Please upload an ID image.");
+
+  const formData = new FormData();
+  formData.append("user_id", userId);
+  formData.append("id_type", idType);
+  formData.append("id_image", idImage);
+
+  gate1Status.classList.remove("hidden");
+  gate1Status.textContent = "⏳ Uploading and extracting, please wait...";
+
+  try {
+    const res = await fetch("https://127.0.0.1:5000/extract_id_text", {
+      method: "POST",
+      body: formData,
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      gate1Status.textContent = "✅ Extraction successful! Proceed to Gate 2.";
+      document.getElementById("gate2-section").classList.remove("hidden");
+      sessionStorage.setItem("idType", idType);
+
+      // populate extracted fields
+      if (idType === "PhilHealth") {
+        document.getElementById("philhealth-fields").classList.remove("hidden");
+        document.getElementById("dl-fields").classList.add("hidden");
+
+        document.getElementById("ocr-philhealth-number").value = data.fields.philhealth_number || "";
+        document.getElementById("ocr-ph-last-name").value = data.fields.ph_lastname || "";
+        document.getElementById("ocr-ph-first-name").value = data.fields.ph_firstname || "";
+        document.getElementById("ocr-ph-middle-name").value = data.fields.ph_middlename || "";
+        document.getElementById("ocr-ph-birthdate").value = data.fields.ph_birthdate || "";
+        document.getElementById("ocr-ph-address").value = data.fields.ph_address || "";
+      } else {
+        document.getElementById("dl-fields").classList.remove("hidden");
+        document.getElementById("philhealth-fields").classList.add("hidden");
+
+        document.getElementById("ocr-dl-last-name").value = data.fields.dl_lastname || "";
+        document.getElementById("ocr-dl-first-name").value = data.fields.dl_firstname || "";
+        document.getElementById("ocr-dl-middle-name").value = data.fields.dl_middlename || "";
+        document.getElementById("ocr-dl-nationality").value = data.fields.dl_nationality || "";
+        document.getElementById("ocr-dl-sex").value = data.fields.dl_sex || "";
+        document.getElementById("ocr-dl-birthdate").value = data.fields.dl_birthdate || "";
+        document.getElementById("ocr-dl-weight").value = data.fields.dl_weight_kg || "";
+        document.getElementById("ocr-dl-height").value = data.fields.dl_height_m || "";
+        document.getElementById("ocr-dl-address").value = data.fields.dl_address || "";
+        document.getElementById("ocr-dl-license-no").value = data.fields.dl_license_no || "";
+      }
+    } else {
+      gate1Status.textContent = "❌ Extraction failed: " + (data.message || "");
+    }
+  } catch (err) {
+    console.error(err);
+    gate1Status.textContent = "❌ Server error during extraction.";
+  }
+});
+
+// ==================================================
+// 🔹 GATE 2 — Submit Edited Data for Verification
+// ==================================================
+document.getElementById("submit-verification-btn").addEventListener("click", async (e) => {
+  e.preventDefault();
+
+  const userId = sessionStorage.getItem("userId");
+  const idType = sessionStorage.getItem("idType");
+  const statusMsg = document.getElementById("verify-status-message");
+  statusMsg.classList.remove("hidden");
+  statusMsg.textContent = "⏳ Saving verification data...";
+
+  const extractedData = {};
+
+  if (idType === "PhilHealth") {
+    extractedData.philhealth_number = document.getElementById("ocr-philhealth-number").value;
+    extractedData.ph_lastname = document.getElementById("ocr-ph-last-name").value;
+    extractedData.ph_firstname = document.getElementById("ocr-ph-first-name").value;
+    extractedData.ph_middlename = document.getElementById("ocr-ph-middle-name").value;
+    extractedData.ph_birthdate = document.getElementById("ocr-ph-birthdate").value;
+    extractedData.ph_address = document.getElementById("ocr-ph-address").value;
+  } else {
+    extractedData.dl_lastname = document.getElementById("ocr-dl-last-name").value;
+    extractedData.dl_firstname = document.getElementById("ocr-dl-first-name").value;
+    extractedData.dl_middlename = document.getElementById("ocr-dl-middle-name").value;
+    extractedData.dl_nationality = document.getElementById("ocr-dl-nationality").value;
+    extractedData.dl_sex = document.getElementById("ocr-dl-sex").value;
+    extractedData.dl_birthdate = document.getElementById("ocr-dl-birthdate").value;
+    extractedData.dl_weight_kg = document.getElementById("ocr-dl-weight").value;
+    extractedData.dl_height_m = document.getElementById("ocr-dl-height").value;
+    extractedData.dl_address = document.getElementById("ocr-dl-address").value;
+    extractedData.dl_license_no = document.getElementById("ocr-dl-license-no").value;
+  }
+
+  console.log("🟡 Submitting verification data:", { userId, idType, extractedData });
+
+  try {
+    const res = await fetch("https://127.0.0.1:5000/save_extracted_fields", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user_id: userId,
+        id_type: idType,
+        extracted_fields: extractedData
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      statusMsg.textContent = "✅ Verification complete!";
+      statusMsg.classList.add("text-green-600");
+      document.getElementById("gate2-form").reset();
+      document.getElementById("submit-verification-btn").disabled = true;
+    } else {
+      statusMsg.textContent = "❌ " + (data.message || "Failed to verify.");
+      statusMsg.classList.add("text-red-600");
+    }
+  } catch (err) {
+    console.error("❌ Verification error:", err);
+    statusMsg.textContent = "❌ Server error during verification.";
+    statusMsg.classList.add("text-red-600");
+  }
+});
+
+</script>
+
+<script src="../JS/usericon.js"></script>
+<script src="../JS/login.js"></script>
+<script src="../JS/settings.js"></script> 
+<script src="../JS/address.js"></script>
+
+</body>
+</html>

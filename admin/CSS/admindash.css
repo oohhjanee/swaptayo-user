@@ -1,0 +1,2278 @@
+/* Color variables based on the screenshot */
+:root {
+    --header-bg-color: #B8ECC6; /* Light green for header */
+    --sidebar-bg-color: #ffffff; /* Slightly different light green for sidebar */
+    --main-bg-color: #ffffff; /* White background for main content */
+    --text-color-dark: #333; /* Dark text */
+    --text-color-medium: #555; /* Medium text for menu titles */
+    --text-color-light: #666; /* Light text for positions/sub-items */
+    --border-color-light: #ddd; 
+    --user-avatar-border: #7fe892; /* Green border for user avatar */
+    --user-avatar-bg: #ccc; /* Grey background for user avatar */
+    --dark-green-inner-border: #4CAF50; /* A darker green for the "inner border" effect */
+    --sub-menu-color: #555;
+    --sub-submenu-color: #777;
+    /* Added colors for the new chart */
+    --bar-color-1: #38b449; /* Jane */
+    --bar-color-2: #ff7f50; /* Mark */
+    --bar-color-3: #ffc20e; /* June */
+    --bar-color-4: #00bfff; /* Marie */
+    --bar-color-5: #65b839; /* Andrei */
+    --bar-color-6: #f2824b; /* Dennis */
+    --bar-color-7: #ffde17; /* Jiana */
+    --bar-color-8: #55c6b6; /* Lanie */
+    --bar-color-9: #3498db; /* Clarence */
+    --bar-color-10: #523ac9; /* Viana */
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--main-bg-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: var(--header-bg-color);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1),
+                inset 0 -3px 0 0 var(--dark-green-inner-border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* dati 80px, gawin mas maliit */
+}
+
+.admin-text {
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 0; /* alisin yung extra margin */
+    color: var(--text-color-dark);
+}
+
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.menu-icon .bar {
+    height: 3px;
+    background-color: var(--text-color-dark);
+    border-radius: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--text-color-dark);
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+
+.icon.plus-icon {
+    stroke: var(--text-color-dark);
+    stroke-width: 2px;
+    fill: none;
+}
+
+.icon.bell-icon {
+    fill: var(--text-color-dark);
+}
+
+.icon:hover {
+    fill: var(--dark-green-inner-border);
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 315px; /* Ito ang default width ng sidebar */
+    background-color: var(--sidebar-bg-color);
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-right: 3px solid var(--header-bg-color); 
+    box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Idinagdag para sa smooth transition kapag nagsasara/nagbubukas */
+    transition: width 0.3s ease, padding 0.3s ease;
+    overflow-y: hidden; /* Itago ang scrollbar kapag nagsasara */
+    /* Idinagdag ito para ma-apply ang Arial sa lahat ng text sa sidebar */
+    font-family: Arial, sans-serif;
+}
+
+.sidebar-logo {
+    width: 250px; 
+    height: auto;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2));
+    padding-left: 20px;
+    padding-right: 20px;
+    cursor: pointer;
+}
+
+.sidebar-content-padded {
+    padding-left: 20px;
+    padding-right: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    /* Binago ang overflow at idinagdag ang transition para sa smooth fade effect */
+    overflow-y: auto;
+    transition: opacity 0.3s ease; 
+}
+
+.sidebar-inner-box {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+    /* Nagdagdag ng border sa container, na ang kulay ay pareho sa header */
+    border: 4px solid var(--header-bg-color); 
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background-color: var(--user-avatar-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: var(--text-color-light);
+    border: 2px solid var(--user-avatar-border);
+}
+
+.user-svg-icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--text-color-light);
+}
+
+.user-info .user-name {
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+.user-info .user-position {
+    font-size: 14px;
+    color: var(--text-color-light);
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    margin-bottom: 10px;
+}
+
+.menu-item a {
+    text-decoration: none;
+    color: var(--sub-submenu-color);
+    padding: 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.menu-item a:hover {
+    background-color: #6be26d;
+    border-radius: 5px;
+}
+
+.menu-title {
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.menu-title:hover {
+    background-color: #6fc56e;
+    border-radius: 5px;
+}
+
+.analytics-title {
+    color: var(--text-color-medium);
+}
+
+.submenu-title {
+    color: var(--sub-menu-color);
+}
+
+.arrow-icon {
+    width: 18px;
+    height: 18px;
+    fill: var(--text-color-medium);
+    transition: transform 0.3s ease;
+    margin-left: 5px;
+}
+
+.arrow-icon.rotated {
+    transform: rotate(180deg);
+}
+
+.submenu, .sub-submenu {
+    list-style: none;
+    padding: 0;
+    margin-top: 5px;
+    margin-bottom: 0;
+    display: none;
+}
+.analytics-menu.open > .submenu,
+.user-menu.open > .sub-submenu,
+.activity-menu.open > .sub-submenu,
+.top-menu.open > .sub-submenu {
+    display: block;
+}
+
+.submenu li {
+    margin-left: 15px;
+}
+
+.sub-submenu li {
+    margin-left: 3px;
+
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--main-bg-color);
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.main-logo-header {
+    width: 30px;
+    height: 30px;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    color: var(--text-color-dark);
+}
+
+.center-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.image-container {
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    border: 5px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.main-image {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* Sidebar 'closed' state */
+.container.sidebar-closed .sidebar {
+    width: 0;
+    padding: 0;
+}
+
+.container.sidebar-closed .sidebar-content-padded {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.sidebar-closed .main-content {
+    margin-left: 0;
+}
+
+/* -- SIMULA NG CSS PARA SA CHART -- */
+.chart-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.chart-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-color-dark);
+}
+
+.chart-subtitle {
+    font-size: 1em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-color-medium);
+}
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 5px solid var(--border-color-light);
+    border-radius: 5px;
+    border-color: #9feba1;
+}
+
+.chart-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-label {
+    width: 100px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-color-dark);
+}
+
+.bar-wrapper {
+    flex-grow: 1;
+    height: 20px;
+    background-color: #f0f0f0;
+    border-radius: 3px;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.bar-value {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+/* New style for the Top User chart */
+.top-user-chart-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    padding: 5px 0;
+}
+
+.top-user-bar-label {
+    width: 100px;
+    margin-left: 0px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-color-dark);
+    white-space: nowrap;
+}
+
+.top-user-bar-wrapper {
+    flex-grow: 1;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    position: relative;
+}
+
+.top-user-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+}
+
+.top-user-bar-value {
+    position: absolute;
+    right: 5px; /* Adjust as needed */
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-color-medium);
+}
+
+.legend-color-box {
+    width: 15px;
+    height: 15px;
+    background-color: #f0f0f0;
+    border: 1px solid var(--border-color-light);
+    margin-right: 5px;
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none;
+}
+
+/* ADDED: New styles for the bar chart from the screenshot */
+
+#performing-location-chart-container {
+
+    padding: 50px;
+
+    box-sizing: border-box;
+
+}
+
+
+
+.chart-header {
+
+    text-align: center;
+    
+    margin-bottom: 20px;
+
+}
+
+
+
+.chart-title-performing {
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    color: var(--text-color-dark);
+
+    margin: 0;
+
+}
+
+
+
+.chart-subtitle-performing {
+    font-size: 16px;
+    color: var(--text-color-medium);
+    margin: 5px 0 0;
+
+}
+
+
+
+.bar-chart-container {
+    display: flex;
+
+    align-items: flex-end;
+
+    border-left: 2px solid var(--text-color-medium);
+
+    border-bottom: 2px solid var(--text-color-medium);
+
+    height: 400px; /* Adjust height as needed */
+
+    padding-left: 10px;
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    border-color: #38b449;
+
+}
+
+
+
+.chart-area-performing {
+
+    display: flex;
+    align-items: flex-end;
+    flex-grow: 1;
+
+    height: 100%;
+
+    gap: 15%;
+
+    padding-left: 15px;
+
+    padding-right: 15px;
+
+    box-sizing: border-box;
+
+}
+
+
+
+.bar-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    width: 60px; /* Adjust bar width as needed */
+
+    position: relative;
+    height: 100%;
+    justify-content: flex-end;
+
+}
+
+
+
+.bar {
+
+    width: 100%;
+
+    transition: height 0.5s ease-out;
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+}
+
+.bar-value-performing {
+
+    font-weight: bold;
+
+    position: absolute;
+
+    top: -25px; /* Position the value above the bar */
+
+    font-size: 16px;
+
+    color: var(--text-color-dark);
+
+}
+
+
+
+.x-axis-label-performing {
+     margin-top: 10px;
+
+    font-size: 14px;
+
+    color: var(--text-color-medium);
+
+    white-space: nowrap;
+
+}
+
+.x-axis-performing {
+	text-align: center;
+	 margin-top: 20px;
+	 font-size: 16px;
+	color: var(--text-color-dark);
+
+}
+
+#performing-location-total { 
+    margin-top: 10px;
+    text-align: center; /* Center text horizontally */ 
+    font-size: 22px; /* Slightly bigger font */ 
+    font-weight: bold; /* Emphasize */ 
+    color: var(--text-color-dark); 
+}
+
+
+/* ADDED: Styles para sa pie chart */
+.pie-chart-container {
+    border: 4px solid #4CAF50;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+    position: relative;
+}
+
+/* Bagong container para sa pie chart at labels */
+.pie-chart-with-labels {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* New styles para sa external labels */
+.pie-label {
+    position: absolute;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    transform: translate(0, -50%); /* Ayusin ang vertical position */
+    z-index: 10; /* Siguraduhing nasa ibabaw ng chart */
+    white-space: nowrap; /* Para hindi mag-break ang text */
+}
+
+/* Styles para sa legend sa ilalim, tulad ng nasa screenshot */
+.chart-legend.pie-legend {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.legend-item.pie-legend-item {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-color-box.pie-color-box {
+    width: 20px;
+    height: 20px;
+}
+/* New style for the Conversion Metrics chart */
+#conversion-metrics-chart-container .chart-container {
+    height: 400px; /* Set a fixed height for the chart area */
+    border: 4px solid var(--chart-border-color);
+    border-radius: 5px;
+}
+
+#conversion-metrics-chart-container .conversion-metrics-container {
+    margin-bottom: 0px;
+    height: 400px;
+    border: 4px solid #4CAF50;
+    border-radius: 5px;
+    padding: 10px;
+}
+/* New style for the Total Transaction Chart container */
+#total-transaction-chart-container {
+    max-width: 1200px; /* Limits the container width and centers it */
+    margin: 0 auto; /* Center the container */
+    border-radius: 5px; /* Optional: Add rounded corners */
+    padding: 20px; /* Optional: Add padding for inner spacing */
+}
+/* Style for the chart container */
+#total-transaction-chart-container .chart-container {
+    border: 4px solid #63bf60; /* Light green border for the container */
+    height: 400px; /* Set a specific height for the chart */
+    border-radius: 5px; /* Optional: Add rounded corners */
+}
+
+/* New styles for the Review User section */
+#review-user-container {
+    border: 4px solid var(--header-bg-color);
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.search-bar-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#user-search-input {
+    width: 80%;
+    padding: 10px 15px;
+    border: 2px solid var(--border-color-light);
+    border-radius: 20px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#user-search-input:focus {
+    outline: none;
+    border-color: var(--dark-green-inner-border);
+}
+
+.user-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* 👇 ADDED these two lines for scrolling */
+    max-height: 400px; /* Adjust this value as needed */
+    overflow-y: auto;
+}
+
+.user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid var(--border-color-light);
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.user-card-info {
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+.review-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.review-button:hover {
+    background-color: #45a049;
+}
+
+/* 👇 NEW: Style for System Ratings chart container */
+#system-ratings-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#system-ratings-container .chart-container {
+    border: 4px solid #4CAF50; /* Green border color from the screenshot */
+    border-radius: 5px;
+    height: 400px; /* Set a specific height for the chart */
+}
+
+/* All of your existing CSS code here */
+
+/* New Report Monitoring Styles */
+#report-monitoring-container,
+#report-detail-container {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.report-header-text {
+    flex-grow: 1;
+}
+
+.report-header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.report-action-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+}
+
+.report-action-icon:hover {
+    color: #333;
+}
+
+.sent-icon-container {
+    position: relative;
+}
+
+.sent-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: #ff4d4f;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.report-list {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 10px;
+}
+
+.report-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #e9e9e9;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.report-item:hover {
+    background-color: #f5f5f5;
+}
+
+.report-icon-checkbox {
+    margin-right: 15px;
+}
+
+.report-user-info {
+    flex-grow: 1;
+}
+
+.report-user-name {
+    font-weight: bold; /* Unread messages */
+    color: #333;
+}
+
+.report-user-name.read {
+    font-weight: normal; /* Read messages */
+    color: #666;
+}
+
+.report-date {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Report Detail Styles */
+.back-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 20px;
+}
+
+.report-detail-box {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message-box {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+
+.review-box {
+    display: flex;
+    flex-direction: column;
+}
+
+#review-notes {
+    height: 100px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.temporary-btn,
+.permanent-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+}
+
+.temporary-btn {
+    background-color: #ffc107;
+}
+
+.permanent-btn {
+    background-color: #dc3545;
+}
+
+.announcement-form-container, .success-message-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    /* Iba pang styling tulad ng background, padding, box-shadow */
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- NEW CSS for the registration user chart --- */ 
+.registration-chart-area { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+} 
+
+.chart-bar-item { 
+    display: flex; 
+    align-items: center; 
+} 
+
+.bar-label { 
+    width: 120px; /* Adjust this to align the bars */ 
+    font-size: 14px; 
+    color: var(--text-color-dark); 
+    margin-right: 15px; 
+} 
+
+
+.bar-wrapper {
+    background: #f1f1f1;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 24px;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0; /* Start collapsed */
+    transition: width 1s ease-in-out; /* Animate */
+    border-radius: 6px;
+    position: relative;
+}
+
+.bar-value {
+    position: absolute;
+    right: 6px;
+    top: 2px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.total-user-count { 
+    text-align: center; 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: var(--dark-green-inner-border); 
+    margin-top: 20px; 
+}
+
+
+/* Existing styles mo dito... */
+
+/* Registration chart container style */
+#registration-chart-container {
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+#registration-chart-container .chart-container {
+    height: 350px;
+    padding: 15px;
+}
+
+#registration-total {
+    text-align: center;
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Color variables based on the screenshot */
+:root {
+    --header-bg-color: #B8ECC6; /* Light green for header */
+    --sidebar-bg-color: #ffffff; /* Slightly different light green for sidebar */
+    --main-bg-color: #ffffff; /* White background for main content */
+    --text-color-dark: #333; /* Dark text */
+    --text-color-medium: #555; /* Medium text for menu titles */
+    --text-color-light: #666; /* Light text for positions/sub-items */
+    --border-color-light: #ddd; 
+    --user-avatar-border: #7fe892; /* Green border for user avatar */
+    --user-avatar-bg: #ccc; /* Grey background for user avatar */
+    --dark-green-inner-border: #4CAF50; /* A darker green for the "inner border" effect */
+    --sub-menu-color: #555;
+    --sub-submenu-color: #777;
+    /* Added colors for the new chart */
+    --bar-color-1: #38b449; /* Jane */
+    --bar-color-2: #ff7f50; /* Mark */
+    --bar-color-3: #ffc20e; /* June */
+    --bar-color-4: #00bfff; /* Marie */
+    --bar-color-5: #65b839; /* Andrei */
+    --bar-color-6: #f2824b; /* Dennis */
+    --bar-color-7: #ffde17; /* Jiana */
+    --bar-color-8: #55c6b6; /* Lanie */
+    --bar-color-9: #3498db; /* Clarence */
+    --bar-color-10: #523ac9; /* Viana */
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--main-bg-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: var(--header-bg-color);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1),
+                inset 0 -3px 0 0 var(--dark-green-inner-border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.admin-text {
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 40px;
+    margin-right: 90px;
+    color: var(--text-color-dark);
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.menu-icon .bar {
+    height: 3px;
+    background-color: var(--text-color-dark);
+    border-radius: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--text-color-dark);
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+
+.icon.plus-icon {
+    stroke: var(--text-color-dark);
+    stroke-width: 2px;
+    fill: none;
+}
+
+.icon.bell-icon {
+    fill: var(--text-color-dark);
+}
+
+.icon:hover {
+    fill: var(--dark-green-inner-border);
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 315px; /* Ito ang default width ng sidebar */
+    background-color: var(--sidebar-bg-color);
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-right: 3px solid var(--header-bg-color); 
+    box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Idinagdag para sa smooth transition kapag nagsasara/nagbubukas */
+    transition: width 0.3s ease, padding 0.3s ease;
+    overflow-y: hidden; /* Itago ang scrollbar kapag nagsasara */
+    /* Idinagdag ito para ma-apply ang Arial sa lahat ng text sa sidebar */
+    font-family: Arial, sans-serif;
+}
+
+.sidebar-logo {
+    width: 250px; 
+    height: auto;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2));
+    padding-left: 20px;
+    padding-right: 20px;
+    cursor: pointer;
+}
+
+.sidebar-content-padded {
+    padding-left: 20px;
+    padding-right: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    /* Binago ang overflow at idinagdag ang transition para sa smooth fade effect */
+    overflow-y: auto;
+    transition: opacity 0.3s ease; 
+}
+
+.sidebar-inner-box {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+    /* Nagdagdag ng border sa container, na ang kulay ay pareho sa header */
+    border: 4px solid var(--header-bg-color); 
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background-color: var(--user-avatar-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: var(--text-color-light);
+    border: 2px solid var(--user-avatar-border);
+}
+
+.user-svg-icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--text-color-light);
+}
+
+.user-info .user-name {
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+.user-info .user-position {
+    font-size: 14px;
+    color: var(--text-color-light);
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    margin-bottom: 10px;
+}
+
+.menu-item a {
+    text-decoration: none;
+    color: var(--sub-submenu-color);
+    padding: 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.menu-item a:hover {
+    background-color: #6be26d;
+    border-radius: 5px;
+}
+
+.menu-title {
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.menu-title:hover {
+    background-color: #6fc56e;
+    border-radius: 5px;
+}
+
+.analytics-title {
+    color: var(--text-color-medium);
+}
+
+.submenu-title {
+    color: var(--sub-menu-color);
+}
+
+.arrow-icon {
+    width: 18px;
+    height: 18px;
+    fill: var(--text-color-medium);
+    transition: transform 0.3s ease;
+    margin-left: 5px;
+}
+
+.arrow-icon.rotated {
+    transform: rotate(180deg);
+}
+
+.submenu, .sub-submenu {
+    list-style: none;
+    padding: 0;
+    margin-top: 5px;
+    margin-bottom: 0;
+    display: none;
+}
+.analytics-menu.open > .submenu,
+.user-menu.open > .sub-submenu,
+.activity-menu.open > .sub-submenu,
+.top-menu.open > .sub-submenu {
+    display: block;
+}
+
+.submenu li {
+    margin-left: 15px;
+}
+
+.sub-submenu li {
+    margin-left: 3px;
+
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--main-bg-color);
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.main-logo-header {
+    width: 30px;
+    height: 30px;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    color: var(--text-color-dark);
+}
+
+.center-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.image-container {
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    border: 5px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.main-image {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* Sidebar 'closed' state */
+.container.sidebar-closed .sidebar {
+    width: 0;
+    padding: 0;
+}
+
+.container.sidebar-closed .sidebar-content-padded {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.sidebar-closed .main-content {
+    margin-left: 0;
+}
+
+/* -- SIMULA NG CSS PARA SA CHART -- */
+.chart-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.chart-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-color-dark);
+}
+
+.chart-subtitle {
+    font-size: 1em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-color-medium);
+}
+
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 5px solid var(--border-color-light);
+    border-radius: 5px;
+    border-color: #9feba1;
+}
+
+.chart-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-label {
+    width: 100px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-color-dark);
+}
+
+.bar-wrapper {
+    flex-grow: 1;
+    height: 20px;
+    background-color: #f0f0f0;
+    border-radius: 3px;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.bar-value {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+/* New style for the Top User chart */
+.top-user-chart-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    padding: 5px 0;
+}
+
+.top-user-bar-label {
+    width: 100px;
+    margin-left: 0px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--text-color-dark);
+    white-space: nowrap;
+}
+
+.top-user-bar-wrapper {
+    flex-grow: 1;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    position: relative;
+}
+
+.top-user-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+}
+
+.top-user-bar-value {
+    position: absolute;
+    right: 5px; /* Adjust as needed */
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-color-medium);
+}
+
+.legend-color-box {
+    width: 15px;
+    height: 15px;
+    background-color: #f0f0f0;
+    border: 1px solid var(--border-color-light);
+    margin-right: 5px;
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none;
+}
+
+/* ADDED: New styles for the bar chart from the screenshot */
+
+#performing-location-chart-container {
+
+    padding: 50px;
+
+    box-sizing: border-box;
+
+}
+
+
+
+.chart-header {
+
+    text-align: center;
+    
+    margin-bottom: 20px;
+
+}
+
+
+
+.chart-title-performing {
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    color: var(--text-color-dark);
+
+    margin: 0;
+
+}
+
+
+
+.chart-subtitle-performing {
+    font-size: 16px;
+    color: var(--text-color-medium);
+    margin: 5px 0 0;
+
+}
+
+
+
+.bar-chart-container {
+    display: flex;
+
+    align-items: flex-end;
+
+    border-left: 2px solid var(--text-color-medium);
+
+    border-bottom: 2px solid var(--text-color-medium);
+
+    height: 400px; /* Adjust height as needed */
+
+    padding-left: 10px;
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    border-color: #38b449;
+
+}
+
+
+
+.chart-area-performing {
+
+    display: flex;
+    align-items: flex-end;
+    flex-grow: 1;
+
+    height: 100%;
+
+    gap: 15%;
+
+    padding-left: 15px;
+
+    padding-right: 15px;
+
+    box-sizing: border-box;
+
+}
+
+
+
+.bar-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    width: 60px; /* Adjust bar width as needed */
+
+    position: relative;
+    height: 100%;
+    justify-content: flex-end;
+
+}
+
+
+
+.bar {
+
+    width: 100%;
+
+    transition: height 0.5s ease-out;
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+}
+
+.bar-value-performing {
+
+    font-weight: bold;
+
+    position: absolute;
+
+    top: -25px; /* Position the value above the bar */
+
+    font-size: 16px;
+
+    color: var(--text-color-dark);
+
+}
+
+
+
+.x-axis-label-performing {
+     margin-top: 10px;
+
+    font-size: 14px;
+
+    color: var(--text-color-medium);
+
+    white-space: nowrap;
+
+}
+
+.x-axis-performing {
+	text-align: center;
+	 margin-top: 20px;
+	 font-size: 16px;
+	color: var(--text-color-dark);
+
+}
+
+#performing-location-total { 
+    margin-top: 10px;
+    text-align: center; /* Center text horizontally */ 
+    font-size: 22px; /* Slightly bigger font */ 
+    font-weight: bold; /* Emphasize */ 
+    color: var(--text-color-dark); 
+}
+
+
+/* ADDED: Styles para sa pie chart */
+.pie-chart-container {
+    border: 4px solid #4CAF50;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
+    position: relative;
+}
+
+/* Bagong container para sa pie chart at labels */
+.pie-chart-with-labels {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* New styles para sa external labels */
+.pie-label {
+    position: absolute;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    transform: translate(0, -50%); /* Ayusin ang vertical position */
+    z-index: 10; /* Siguraduhing nasa ibabaw ng chart */
+    white-space: nowrap; /* Para hindi mag-break ang text */
+}
+
+/* Styles para sa legend sa ilalim, tulad ng nasa screenshot */
+.chart-legend.pie-legend {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.legend-item.pie-legend-item {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-color-box.pie-color-box {
+    width: 20px;
+    height: 20px;
+}
+/* New style for the Conversion Metrics chart */
+#conversion-metrics-chart-container .chart-container {
+    height: 400px; /* Set a fixed height for the chart area */
+    border: 4px solid var(--chart-border-color);
+    border-radius: 5px;
+}
+
+#conversion-metrics-chart-container .conversion-metrics-container {
+    margin-bottom: 0px;
+    height: 400px;
+    border: 4px solid #4CAF50;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/* Bagong style para sa Total Transaction Chart */
+#total-transaction-chart-container .chart-container {
+    border: 4px solid #007bff; /* Asul na border para sa chart */
+    border-radius: 5px;
+}
+
+/* Bagong style para sa Total Transaction Chart */
+#total-transaction-chart-container {
+    /* ADDED: Limits the container width and centers it */
+    max-width: 1200px; 
+    margin: 0 auto;
+}
+
+#total-transaction-chart-container .chart-container {
+    /* Existing styles */
+    border: 4px solid #007bff;
+    border-radius: 5px;
+
+    /* ADDED: Sets a specific height for the chart */
+    height: 400px;
+}
+
+/* New styles for the Review User section */
+#review-user-container {
+    border: 4px solid var(--header-bg-color);
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.search-bar-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#user-search-input {
+    width: 80%;
+    padding: 10px 15px;
+    border: 2px solid var(--border-color-light);
+    border-radius: 20px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#user-search-input:focus {
+    outline: none;
+    border-color: var(--dark-green-inner-border);
+}
+
+.user-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* 👇 ADDED these two lines for scrolling */
+    max-height: 400px; /* Adjust this value as needed */
+    overflow-y: auto;
+}
+
+.user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid var(--border-color-light);
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.user-card-info {
+    font-weight: bold;
+    color: var(--text-color-dark);
+}
+
+.review-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.review-button:hover {
+    background-color: #45a049;
+}
+
+/* 👇 NEW: Style for System Ratings chart container */
+#system-ratings-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#system-ratings-container .chart-container {
+    border: 4px solid #4CAF50; /* Green border color from the screenshot */
+    border-radius: 5px;
+    height: 400px; /* Set a specific height for the chart */
+}
+
+/* All of your existing CSS code here */
+
+/* New Report Monitoring Styles */
+#report-monitoring-container,
+#report-detail-container {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.report-header-text {
+    flex-grow: 1;
+}
+
+.report-header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.report-action-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+}
+
+.report-action-icon:hover {
+    color: #333;
+}
+
+.sent-icon-container {
+    position: relative;
+}
+
+.sent-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: #ff4d4f;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.report-list {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 10px;
+}
+
+.report-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #e9e9e9;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.report-item:hover {
+    background-color: #f5f5f5;
+}
+
+.report-icon-checkbox {
+    margin-right: 15px;
+}
+
+.report-user-info {
+    flex-grow: 1;
+}
+
+.report-user-name {
+    font-weight: bold; /* Unread messages */
+    color: #333;
+}
+
+.report-user-name.read {
+    font-weight: normal; /* Read messages */
+    color: #666;
+}
+
+.report-date {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Report Detail Styles */
+.back-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 20px;
+}
+
+.report-detail-box {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message-box {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+
+.review-box {
+    display: flex;
+    flex-direction: column;
+}
+
+#review-notes {
+    height: 100px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.temporary-btn,
+.permanent-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+}
+
+.temporary-btn {
+    background-color: #ffc107;
+}
+
+.permanent-btn {
+    background-color: #dc3545;
+}
+
+.announcement-form-container, .success-message-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    /* Iba pang styling tulad ng background, padding, box-shadow */
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- NEW CSS for the registration user chart --- */ 
+.registration-chart-area { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+} 
+
+.chart-bar-item { 
+    display: flex; 
+    align-items: center; 
+} 
+
+.bar-label { 
+    width: 120px; /* Adjust this to align the bars */ 
+    font-size: 14px; 
+    color: var(--text-color-dark); 
+    margin-right: 15px; 
+} 
+
+
+.bar-wrapper {
+    background: #f1f1f1;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 24px;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0; /* Start collapsed */
+    transition: width 1s ease-in-out; /* Animate */
+    border-radius: 6px;
+    position: relative;
+}
+
+.bar-value {
+    position: absolute;
+    right: 6px;
+    top: 2px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.total-user-count { 
+    text-align: center; 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: var(--dark-green-inner-border); 
+    margin-top: 20px; 
+}
+
+
+/* Existing styles mo dito... */
+
+/* Registration chart container style */
+#registration-chart-container {
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+#registration-chart-container .chart-container {
+    height: 350px;
+    padding: 15px;
+}
+
+#registration-total {
+    text-align: center;
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#exchange-skills-chart-container {
+    max-width: 900px; /* Set a maximum width for the container */
+    margin: 20px auto; /* Center the container */
+}
+
+#exchange-skills-chart-container .chart-container {
+    height: 350px; /* Set a fixed height for the chart area */
+    padding: 15px; /* Add padding */
+    border: 4px solid var(--bar-color-5); /* Optional: Add border */
+    border-radius: 5px; /* Optional: Add rounded corners */
+}
+
+.header-right {
+  position: relative;
+}
+
+.header-right:hover::after {
+  content: "Post";
+  position: absolute;
+  bottom: -30px; /* adjust pwesto */
+  left: 0;
+  background: #333;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#select-all-icon::after {
+  content: "Select All";
+}
+
+#marks-as-read-icon::after {
+  content: "Mark as Read";
+}
+
+.report-user-name {
+    font-weight: bold;
+}
+
+.report-user-name.read {
+    font-weight: normal;
+    color: gray; /* optional */
+}
+
+.report-checkbox {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.password-wrapper{
+  position:relative; display:flex; align-items:center;
+}
+.password-wrapper input{
+  width:100%; padding-right:40px; box-sizing:border-box;
+}
+.password-wrapper .toggle-eye{
+  position:absolute; right:12px; cursor:pointer;
+  font-size:16px; color:#6b7280;
+}
+.password-wrapper .toggle-eye:hover{ color:#111827; }
+
+.recommendation-box {
+    margin: 6px 0 10px;
+    padding: 8px;
+    background: #f9fafb;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #333;
+    border-left: 4px solid #ccc;
+}
+
+#reportedHistoryTable td strong {
+  color: #111;
+}
+#reportedHistoryTable td span {
+  color: #555;
+  display: block;
+  margin-top: 2px;
+}
+
+#reportedHistoryTable td strong {
+  display: block;
+  color: #111;
+  font-weight: 600;
+}
+#reportedHistoryTable td span {
+  color: #555;
+  display: block;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+#reportedHistoryTable th {
+  font-size: 0.95rem;
+  color: #374151;
+  background: #f9fafb;
+  text-align: left;
+}
+
+#reportedHistoryTable td {
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+#reportedHistoryTable tr:hover {
+  background: #f3f4f6;
+  transition: background 0.2s ease-in-out;
+}
+
+#historyPagination button {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #000;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#historyPagination button.active {
+  background: #38b449;
+  color: #fff;
+  border-color: #38b449;
+}
+
+#verifyPopupModal {
+  display: none;
+}
+#verifyPopupModal.flex {
+  display: flex !important;
+}
+
+
+/*.hidden {
+    display: none;
+}*/

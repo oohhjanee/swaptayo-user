@@ -1,0 +1,323 @@
+/* settingsGlobal.css */
+
+/* --- General Body and Layout --- */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f7fafc; /* Light gray background, adjust if needed */
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Top Navigation Bar --- */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: #d1fae5;
+  color: #065f46;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* --- Logo area --- */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #34d399;
+}
+
+.app-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #065f46;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.app-name:hover {
+  color: #10b981;
+}
+/* --- Navigation Icons (Right side) --- */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.user-icon,
+.icon-button,
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #34d399;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  position: relative;
+}
+.user-icon:hover,
+.icon-button:hover,
+.icon-wrapper:hover {
+  background-color: #10b981;
+}
+/* ✅ Notification badges */
+#notifBadgeSettings,
+#messageBadgeSettings {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 2px 6px;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-wrapper {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #34d399; /* ✅ Green background */
+    color: #ffffff;            /* White icons */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: none;
+}
+.icon-wrapper:hover {
+    background-color: #10b981; /* Darker green on hover */
+}
+.nav-icon {
+    font-size: 1.2rem;
+}
+
+
+
+/* --- Profile Dropdown --- */
+.profile-dropdown-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-icon {
+    background-color: #34d399; /* ✅ same green as homepage */
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+
+/* --- Dropdown Menu --- */
+.profile-dropdown-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 100;
+  min-width: 180px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.dropdown-menu a.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  color: #374151;
+  transition: background-color 0.2s;
+  font-size: 0.95rem;
+}
+
+.dropdown-menu a.dropdown-item:hover {
+  background-color: #f0f2f5;
+}
+
+.dropdown-menu a.dropdown-item .icon {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+/* --- Body offset for fixed header --- */
+body {
+  padding-top: 80px;
+}
+
+.dropdown-item:hover {
+    background-color: #e6ffe6; /* Light green on hover */
+    color: #1a6435; /* Darker green for text on hover */
+}
+
+/* --- Main Content Area for fixed header compensation --- */
+.main-content-area {
+    padding-top: 6rem; /* Adjust based on top-nav height + desired spacing */
+    display: flex;
+    justify-content: center; /* Center the settings content wrapper */
+    min-height: calc(100vh - 6rem); /* Full viewport height minus header height */
+    background-color: #f7fafc; /* Match body background */
+}
+
+/* --- Modal Overlay (Global as it can be used anywhere) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Ensure it's above everything */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 600px; /* Max width for the modal */
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* Limit modal height for scrollability */
+}
+
+.modal-overlay.visible .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto; /* Enable scrolling if content overflows */
+    flex-grow: 1;
+}
+
+.service-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Responsive grid */
+    gap: 1rem;
+}
+
+.service-option {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    background-color: #f0f0f0;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    font-weight: 600;
+    color: #555;
+    white-space: nowrap; /* Prevent wrapping text */
+    overflow: hidden; /* Hide overflow text */
+    text-overflow: ellipsis; /* Add ellipsis for overflow */
+}
+
+.service-option.selected {
+    background-color: #d1fae5; /* Light green for selected */
+    border-color: #38a169; /* Green border for selected */
+    color: #1a6435; /* Darker green text */
+}
+
+.service-option:hover:not(.selected) {
+    background-color: #e6e6e6;
+}
+
+.modal-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.modal-save-button {
+    background-color: #38a169; /* Green save button */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.modal-save-button:hover {
+    background-color: #2f855a; /* Darker green on hover */
+}

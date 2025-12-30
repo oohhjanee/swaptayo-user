@@ -1,0 +1,17 @@
+{
+    "user_id": "1065",
+    "services": [
+        {
+            "service_name": "Fix Smart Device",
+            "category_id": 2
+        },
+        {
+            "service_name": "Fix Overheating Console",
+            "category_id": 2
+        },
+        {
+            "service_name": "Fix Smart Device",
+            "category_id": 2
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwapTayo Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../CSS/adminlogin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Bungee+Shade&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 font-inter">
+
+    <div class="login-container bg-white p-8 rounded-lg shadow-lg max-w-xl w-full border-2 border-green-300">
+        <div class="flex justify-center mb-6">
+            <img src="../IMAGE/logo.png" alt="SwapTayo Logo" class="h-24 object-contain">
+        </div>
+
+        <div class="input-fields-container p-4">
+              <h1 class="text-center text-4xl font-extrabold mb-8 text-black">LOG IN</h1>
+            <div class="mb-6">
+                <label for="email" class="block text-gray-700 text-lg font-bold mb-2">Email</label>
+                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-400 text-lg">
+            </div>
+
+      <div class="mb-6 relative">
+    <label for="password" class="block text-gray-700 text-lg font-bold mb-2">Password</label>
+    
+    <div class="relative">
+        <input type="password" id="password" name="password" 
+               class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-400 text-lg">
+        
+        <!-- Default: password hidden (eye-slash) -->
+        <button type="button" id="togglePassword" 
+                class="absolute inset-y-0 right-3 flex items-center justify-center text-gray-600 hover:text-black focus:outline-none">
+            <i class="fa-solid fa-eye-slash"></i>
+        </button>
+    </div>
+</div>
+
+
+        <button type="submit" class="w-full bg-green-300 text-black py-3 rounded-md font-bold text-xl hover:bg-green-400 transition duration-300 ease-in-out border-2 border-black">
+            LOG IN
+        </button>
+    </div>
+
+    <script src="../JS/adminlogin.js"></script>
+</body>
+</html>

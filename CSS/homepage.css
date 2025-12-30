@@ -1,0 +1,1194 @@
+
+/* Apply border-box for consistent box model */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Ensure html and body take full width and prevent horizontal overflow */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Prevent horizontal scrollbar */
+}
+
+
+/* Main Container (if you have a wrapper div for the entire page content) */
+.main-container {
+    flex-grow: 1; /* Allow it to take available vertical space */
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* Space between logo and app name */
+}
+/* === CLEAN FIXED HEADER LAYOUT === */
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #34d399;
+}
+
+.app-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ✅ All circular icons (user, message, bell) */
+.user-icon, .icon-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #34d399;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.user-icon:hover, .icon-button:hover {
+  background-color: #059669;
+}
+
+/* ✅ Notification badge position */
+#messageBadge, #notifBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Circular logo */
+    object-fit: cover;
+    border: 2px solid #34d399; /* Green border */
+}
+
+.app-name {
+    font-size: 1.25rem; /* Larger font for app name */
+    font-weight: 700; /* Bold */
+    color: #065f46; /* Dark green color */
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.app-name:hover {
+    color: #10b981; /* Slightly darker green on hover */
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Space between icons */
+}
+
+.profile-dropdown-container {
+    position: relative;
+}
+
+.dropdown-menu {
+ position: absolute;
+    top: 50px; /* Position below the profile icon */
+    right: 0; /* Align to the right of the profile icon */
+    background-color: #ffffff; /* White background for dropdown */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    z-index: 100;
+    min-width: 180px;
+}
+
+/* This is the class your HTML is looking for to hide the menu */
+.hidden {
+    display: none !important;
+}
+
+
+.dropdown-menu a.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  color: #374151;
+  transition: background-color 0.2s;
+  font-size: 0.95rem;
+}
+
+.dropdown-menu a.dropdown-item:hover {
+  background-color: #f0f2f5;
+}
+
+.dropdown-menu a.dropdown-item .icon {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+/* Search and Filter Bar Section */
+.search-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem; /* Add padding to the section itself */
+    background-color: #f0f2f5; /* Match body background or keep it light */
+}
+
+.search-input-wrapper {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    color: #9ca3af; /* Gray-400 */
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem; /* Left padding for icon */
+    border: 1px solid #d1d5db; /* Gray-300 */
+    border-radius: 24px; /* Rounded corners */
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    border-color: #6ee7b7; /* Green-300 */
+    box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.4); /* Green shadow */
+}
+
+.filter-location-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* filter-button already styled above with .profile-icon, .icon-button */
+
+.location-display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.9rem;
+    color: #374151; /* Gray-700 */
+}
+.location-display .distance {
+    font-weight: 600;
+    color: #10b981; /* Green-600 */
+}
+
+/* Categories Section */
+.categories-section {
+    padding: 0 1.5rem 1.5rem; /* Padding for left/right and bottom */
+    background-color: #f0f2f5; /* Match body background or keep it light */
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.categories-scroll-wrapper {
+    overflow-x: auto; /* Enable horizontal scrolling for categories */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    padding-bottom: 0.5rem; /* Space for scrollbar */
+}
+
+.categories-container {
+    display: flex;
+    gap: 0.75rem;
+    padding-right: 1rem; /* Prevent last item from being cut off */
+}
+
+.category-button {
+    background-color: #e0f2fe; /* blue-50 */
+    color: #1e40af; /* blue-800 */
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    white-space: nowrap; /* Prevent text from breaking within a category */
+    border: none; /* Remove default button border */
+}
+
+.category-button:hover {
+    background-color: #bfdbfe; /* blue-200 */
+    transform: translateY(-2px);
+}
+
+/* --- Service Cards (Newsfeed) --- */
+.service-cards-section {
+    padding: 0 1.5rem 2rem;
+    flex-grow: 1;
+}
+
+.service-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.service-card {
+    background: linear-gradient(135deg, #e8fee3, #ffffff);
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+.actions {
+  padding: 0.75rem 1rem 1rem;
+  text-align: center;
+}
+.actions .trade-btn {
+  background-color: #34d399;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  width: 100%;
+}
+
+.actions .trade-btn:hover {
+  background-color: #10b981;
+  transform: translateY(-2px);
+}
+
+/* --- Trade Button (modal version) --- */
+.modal-action {
+  padding: 15px;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+.modal-action .trade-btn {
+  background-color: #34d399;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;  /* ✅ para hindi sumagad sa maliit na screen */
+  font-size: 1rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.modal-action .trade-btn:hover {
+  background-color: #10b981;
+  transform: translateY(-2px);
+}
+
+.modal-action .trade-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.service-background-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.profile-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #fff;
+    border-radius: 50%;
+    padding: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.profile-pic {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #34d399;
+}
+
+.service-caption {
+    padding: 0.75rem;
+    font-weight: 600;
+    color: #111827;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.item-details {
+    padding: 0 1rem 1rem;
+    font-size: 0.9rem;
+    color: #374151;
+    flex-grow: 1;
+}
+
+.item-details p {
+    margin: 0.25rem 0;
+}
+
+
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .service-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+
+/* --- Vacation Mode Toggle --- */
+.vacation-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #374151; /* Tailwind gray-700 look */
+}
+
+/* Switch container */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+/* Hide the default checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Slider background */
+.slider {
+    position: absolute;
+    cursor: not-allowed; /* kasi disabled sa homepage */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #d1d5db; /* Tailwind gray-300 */
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+/* Slider circle */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+/* When checked */
+.switch input:checked + .slider {
+    background-color: #34d399; /* green */
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+/* Rounded style */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .service-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* Filter Modal Styling */
+.filter-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.filter-modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.filter-modal-content {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    max-width: 450px; /* Max width for the modal */
+    width: 90%; /* Responsive width */
+    text-align: left;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.modal-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.location-input-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f3f4f6; /* gray-100 */
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.location-text {
+  border: none;
+  background-color: transparent;
+  font-size: 0.95rem;
+  color: #374151; /* gray-700 */
+  font-weight: 500;
+  pointer-events: none; /* totally not clickable */
+  flex: 1;
+}
+
+.location-text:focus {
+  outline: none; /* remove blue border when clicked */
+}
+
+.location-icon {
+  color: #6b7280; /* gray-500 */
+}
+
+.location-arrow {
+  display: none; /* ❌ hide arrow if you don’t want dropdown feel */
+}
+
+
+/* Distance Slider */
+.distance-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.distance-slider {
+    flex-grow: 1;
+    -webkit-appearance: none; /* Override default look */
+    appearance: none;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+.distance-slider:hover {
+    opacity: 1;
+}
+
+.distance-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #34d399; /* Green thumb */
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.distance-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #34d399; /* Green thumb */
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.distance-value {
+    font-weight: 600;
+    color: #333;
+    min-width: 60px; /* Ensure space for value */
+    text-align: right;
+}
+
+/* Categories Dropdown */
+.categories-dropdown {
+    flex-grow: 1;
+    background-color: transparent; /* Make it transparent to show parent background */
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding-right: 2rem; /* Space for the custom arrow */
+    -webkit-appearance: none; /* Remove default arrow */
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.categories-dropdown-container {
+    position: relative; /* For custom arrow positioning */
+}
+
+.categories-dropdown-container .categories-arrow {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; /* Allow clicks to pass through to select */
+}
+
+
+.modal-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    border: none; /* Remove default button border */
+}
+
+.clear-all-button {
+    background-color: #e5e7eb; /* Gray-200 */
+    color: #374151; /* Gray-700 */
+}
+.clear-all-button:hover {
+    background-color: #d1d5db; /* Gray-300 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.apply-button {
+    background-color: #34d399; /* Green-500 */
+    color: #ffffff;
+}
+.apply-button:hover {
+    background-color: #10b981; /* Green-600 */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Custom Message Box Styles */
+.custom-message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    max-width: 300px;
+    width: 90%;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .top-nav {
+        padding: 0.5rem 1rem;
+    }
+    .search-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem; /* Adjust padding for mobile */
+    }
+    .search-input-wrapper {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    .filter-location-wrapper {
+        width: 100%;
+        justify-content: space-between; /* Distribute items */
+    }
+    .filter-button {
+        flex: 0 0 auto; /* Don't grow/shrink, maintain size */
+        border-radius: 8px; /* Make it a rectangle on mobile */
+    }
+    .location-display {
+        flex-grow: 1; /* Allow it to take available space */
+        align-items: flex-start; /* Align text to start */
+    }
+    .categories-section {
+        padding: 0 1rem 1rem; /* Adjust padding for mobile */
+    }
+    .categories-scroll-wrapper {
+        padding-bottom: 0; /* Remove extra padding if not needed */
+    }
+    .categories-container {
+        flex-wrap: wrap; /* Allow categories to wrap to new lines */
+        justify-content: center;
+        padding-right: 0;
+    }
+    .category-button {
+        flex: 0 0 auto; /* Don't grow/shrink, maintain size */
+    }
+    .service-cards-section {
+        padding: 0 1rem 1rem; /* Adjust padding for mobile */
+    }
+    .service-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* Smaller cards on mobile */
+    }
+    .filter-modal-content {
+        padding: 1.5rem;
+        width: 95%;
+    }
+}
+
+
+/* Modal overlay */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+/* Modal content */
+.modal-content {
+    position: relative; /* para gumana yung absolute ng close button */
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Close button (X) */
+.modal-content .close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;  /* malaki */
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-content .close:hover {
+    color: #000;
+}
+
+/* Modal title */
+.modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* Stars */
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.star {
+    font-size: 40px; /* make it bigger */
+    color: #ccc;     /* default gray */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star.selected,
+
+
+/* Submit button */
+#submitRating {
+    background-color: #34d399; /* Green-500 */
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+
+/* Dropdown (if used elsewhere) */
+.categories-dropdown {
+    flex-grow: 1;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.categories-dropdown:hover,
+.categories-dropdown:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+    outline: none;
+}
+/* --- BASIC FONT STYLE FOR HOMEPAGE --- */
+body, 
+h1, h2, h3, h4, h5, h6, 
+p, span, a, label, input, button, div, section, article, .service-caption, .item-details, .location-display, .category-button, .modal-title, .filter-label, .distance-value {
+    font-family: Arial, Helvetica, sans-serif; /* Basic, casual font */
+    font-style: normal; /* Remove italics */
+    font-weight: normal; /* Remove bold unless specified separately */
+}
+
+/* Optional: slightly larger text for readability */
+body {
+    font-size: 16px;
+    color: #111; /* Dark gray text for better contrast */
+}
+
+/* Override headings if you want them still bigger but casual */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: bold; /* headings can stay bold */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Keep icon buttons untouched */
+.profile-icon, .icon-button, .filter-button {
+    font-family: inherit; /* keep original icon font if any */
+}
+
+.modal-content.wide {
+    max-width: 950px;   /* mas malapad pa */
+    width: 95%;
+    padding: 0;         /* tanggalin spacing kasi gagamitin natin banner full width */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+/* === PROFILE MODAL NEW DESIGN === */
+.profile-banner .banner-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;  /* ✅ hindi na puputol ang banner proportion */
+  display: block;
+}
+
+.profile-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr; /* Left | Middle | Right */
+  gap: 20px;
+  padding: 20px;
+}
+
+.modal-profile-pic {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid #34d399;
+  object-fit: cover;
+  margin-bottom: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.modal-username {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.vacation-status {
+  color: red;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.about-box {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 15px 0;
+}
+
+.service-tags span {
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.item-box {
+  border: 1px solid #ccc;
+  min-height: 80px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #f9f9f9;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.modal-action {
+  padding: 15px;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+/* Keep button style like 1st pic */
+.modal-action .trade-btn {
+  background-color: #34d399;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.modal-action .trade-btn:hover {
+  background-color: #10b981;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-modal-body {
+    grid-template-columns: 1fr; /* stack on mobile */
+  }
+  .modal-profile-pic {
+    width: 90px;
+    height: 90px;
+  }
+}
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.service-pill {
+  background-color: #d1fae5;   /* light green */
+  color: #065f46;              /* dark green text */
+  padding: 5px 12px;
+  border-radius: 9999px;       /* pill shape */
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.view-more-btn {
+  background-color: #f0fdf4;   /* light green */
+  color: #065f46;              /* dark green text */
+  font-weight: 600;
+  border: 1px solid #34d399;   /* green border */
+  padding: 8px 14px;
+  border-radius: 8px;          /* medyo rounded box */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-block;
+}
+
+.view-more-btn:hover {
+  background-color: #34d399;   /* green fill */
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+/* === Responsive fix for trade button === */
+@media (max-width: 768px) {
+  /* sa modal */
+  .modal-action .trade-btn {
+    width: 90%;          /* may konting margin sa gilid */
+    max-width: 250px;    /* hindi sumasagad buong screen */
+    font-size: 0.95rem;
+    padding: 10px 16px;
+  }
+
+  /* sa service cards (homepage) */
+  .actions .trade-btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    max-width: 200px;    /* hindi masyadong malapad */
+    margin: 0 auto;      /* center align */
+    display: block;
+  }
+  
+}
+
+.trade-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal Styling */
+#viewMoreModal .modal-content.wide {
+  max-width: 95%;          /* halos full width sa maliit na screen */
+  width: 800px;            /* limit sa desktop */
+  margin: auto;
+  border-radius: 12px;
+  overflow-y: auto;        /* scrollable kung mahaba */
+  max-height: 90vh;        /* para di lumagpas sa screen */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Profile modal body flexible */
+.profile-modal-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.profile-left,
+.profile-center,
+.profile-right {
+  flex: 1 1 100%;          /* default stack (mobile) */
+}
+
+/* Desktop layout */
+@media (min-width: 768px) {
+  .profile-left,
+  .profile-center,
+  .profile-right {
+    flex: 1 1 30%;         /* tatlong column sa desktop */
+  }
+}
+
+/* Footer button */
+.modal-action {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+  position: sticky;   /* para laging kita sa ilalim */
+  bottom: 0;
+  z-index: 50;
+}
+
+/* Trade Button */
+.trade-btn {
+  display: inline-block;
+  width: 100%;
+  max-width: 350px;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #4CAF50;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.trade-btn:hover:enabled {
+  background: #43a047;
+}
+
+.trade-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Modal Styling */
+#viewMoreModal .modal-content.wide {
+  max-width: 95%;          /* halos full width sa maliit na screen */
+  width: 800px;            /* limit sa desktop */
+  margin: auto;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+
+  max-height: 90vh;        /* ❗ para di lumagpas sa screen */
+  overflow-y: auto;        /* ❗ scrollable kung mahaba */
+}
+
+/* Profile modal body flexible */
+.profile-modal-body {
+  flex: 1;                 /* para mag-expand at scrollable */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Footer button lagi sa ibaba */
+.modal-action {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+  position: sticky;   /* ❗ lagi nakadikit sa ilalim ng modal */
+  bottom: 0;
+  z-index: 10;
+}
+
+
+/* === FIX for enlarged profile pictures on homepage === */
+
+.service-card .profile-pic {
+  width: 80px !important;
+  height: 80px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #34d399 !important;
+  position: relative !important;
+  z-index: 2;
+}
+
+/* Ensure background image stays behind */
+.service-card .service-background-img {
+  width: 100% !important;
+  height: 180px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+
+/* Compensate for fixed header */
+body {
+    padding-top: 80px; /* adjust based on your nav height */
+}
+
+.trade-btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ban-status {
+  color: red;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+
+

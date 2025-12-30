@@ -1,0 +1,121 @@
+/* --- GLOBAL HEADER STYLES --- */
+
+/* Top Navigation */
+/* --- FIXED GLOBAL HEADER (HOMEPAGE STYLE) --- */
+.top-nav {
+    position: fixed;             /* ✅ Always visible at the top */
+    top: 0;
+    left: 0;
+    width: 100%;                 /* ✅ Full width */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background-color: #d1fae5;   /* Light green */
+    color: #065f46;              /* Dark green text */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 1000;               /* Always on top */
+    box-sizing: border-box;      /* Prevent padding overflow */
+}
+
+/* Logo area (logo + app name) */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #34d399; /* Green border */
+}
+
+.app-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #065f46;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.app-name:hover {
+    color: #10b981;
+}
+
+/* Right side icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* User Icon (auto-injected by JS) */
+.user-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #34d399; /* Green background */
+    color: #ffffff;            /* White icon */
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: none;
+}
+.user-icon:hover {
+    background-color: #10b981;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    z-index: 100;
+    min-width: 180px;
+}
+.hidden {
+    display: none !important;
+}
+.dropdown-menu a.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    color: #374151;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+}
+.dropdown-menu a.dropdown-item:hover {
+    background-color: #f0f2f5;
+}
+.dropdown-menu a.dropdown-item .icon {
+    margin-right: 0.75rem;
+    font-size: 1.1rem;
+    color: #6b7280;
+}
+
+.messageBadge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  background-color: #dc2626 !important; /* Tailwind red-600 */
+  color: #fff !important;
+  border-radius: 50% !important;
+  min-width: 20px !important; /* ✅ para kasya kahit 2 digits */
+  height: 20px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 4px !important; /* ✅ gumagalaw pag 2-digit */
+}

@@ -1,0 +1,8 @@
+Array
+(
+    [user_id] => 39
+    [status] => VERIFIED
+    [user_location] => Luyos, Tanauan City
+    [admin_id] => 1
+    [admin_email] => adminswaptayo143
+)

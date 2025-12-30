@@ -1,0 +1,472 @@
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: #f5f6fa;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* === HEADER / TOP NAV === */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: #d1fae5;
+  color: #065f46;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* --- Logo area --- */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #34d399;
+}
+
+.app-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #065f46;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.app-name:hover {
+  color: #10b981;
+}
+
+/* --- Right-side icons --- */
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ✅ Circular green icons */
+.user-icon,
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #34d399;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  position: relative;
+}
+
+.user-icon:hover,
+.icon-button:hover {
+  background-color: #10b981;
+}
+/* --- Dropdown Menu --- */
+.profile-dropdown-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 100;
+  min-width: 180px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.dropdown-menu a.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  color: #374151;
+  transition: background-color 0.2s;
+  font-size: 0.95rem;
+}
+
+.dropdown-menu a.dropdown-item:hover {
+  background-color: #f0f2f5;
+}
+
+.dropdown-menu a.dropdown-item .icon {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+/* --- Body offset for fixed header --- */
+body {
+  padding-top: 80px;
+  background: #f5f6fa;
+}
+/* Notification list container */
+.notif-container {
+  padding: 20px;
+  padding-top: calc(72px + 60px); /* ✅ top-nav (72px) + notif-header height (~60px) */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+.notification-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.notification-item:hover {
+  transform: translateY(-2px);
+}
+
+/* Left info */
+.notif-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 70%;
+}
+
+.notif-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.notif-info p {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Buttons */
+.notif-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.accept-btn,
+.decline-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.accept-btn {
+  background: #28a745;
+  color: #fff;
+}
+
+.accept-btn:hover {
+  background: #218838;
+}
+
+.decline-btn {
+  background: #dc3545;
+  color: #fff;
+}
+
+.decline-btn:hover {
+  background: #c82333;
+}
+
+/* Modal overlay */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+/* Modal content */
+.modal-content {
+    position: relative; /* para gumana yung absolute ng close button */
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Close button (X) */
+.modal-content .close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;  /* malaki */
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-content .close:hover {
+    color: #000;
+}
+
+/* Modal title */
+.modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* Stars */
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.star {
+    font-size: 40px; /* make it bigger */
+    color: #ccc;     /* default gray */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star.selected,
+.star:hover,
+.star:hover ~ .star {
+    color: gold;     /* highlight gold */
+}
+
+/* Submit button */
+#submitRating {
+    background-color: #34d399; /* Green-500 */
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#submitRating:hover {
+    background-color: #059669; /* darker green */
+}
+
+/* Dropdown (if used elsewhere) */
+.categories-dropdown {
+    flex-grow: 1;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.categories-dropdown:hover,
+.categories-dropdown:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+    outline: none;
+}
+
+.notif-item.unread { font-weight: bold; }
+
+.notif-item.unread {
+    font-weight: bold;
+    background-color: #f9f9f9; /* optional para ma-highlight */
+}
+
+/* Body full height para pwede mag flexbox layout */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top navigation (green header) fixed */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+/* Para di matakpan ng fixed header */
+body {
+  padding-top: 64px; /* adjust kung ano real height ng .top-nav */
+  background: #f9fafb;
+}
+/* Filter header fixed sa ilalim ng nav */
+.notif-header {
+  position: sticky;
+  top: 64px;  /* eksakto sa ilalim ng green top-nav */
+  z-index: 999;
+  background: #f0fdf4;
+  padding: 8px 20px; /* manipis lang */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+
+
+
+
+/* Title */
+.notif-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0; /* no extra spacing */
+}
+
+/* Controls container (search + filter) */
+.notif-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Search bar */
+.notif-controls input[type="text"] {
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;   /* rounded pill */
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  min-width: 220px;
+}
+
+.notif-controls input[type="text"]:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+/* Dropdown filter */
+.notif-controls select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.notif-controls select:hover,
+.notif-controls select:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+.messageBadge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  background-color: #dc2626 !important; /* Tailwind red-600 */
+  color: #fff !important;
+  border-radius: 50% !important;
+  min-width: 20px !important; /* ✅ para kasya kahit 2 digits */
+  height: 20px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 4px !important; /* ✅ gumagalaw pag 2-digit */
+}
+
+/* Responsive fix for notif header controls */
+.notif-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap; /* ✅ allow wrapping on small screens */
+}
+
+/* Input and select should shrink nicely on small screens */
+.notif-controls input[type="text"],
+.notif-controls select {
+  flex: 1 1 auto;  /* ✅ let them shrink and grow */
+  min-width: 140px; /* ✅ prevent being too tiny */
+}
+
+/* On very small screens stack them vertically */
+@media (max-width: 480px) {
+  .notif-controls {
+    flex-direction: column; /* ✅ stack vertically */
+    align-items: stretch;
+  }
+
+  .notif-controls input[type="text"],
+  .notif-controls select {
+    width: 100%; /* ✅ full width on mobile */
+  }
+}
+/* Para hindi matakpan ng fixed filter header */
+.notif-container {
+  padding: 0 20px;   /* ✅ tanggalin yung malaking top padding, left/right lang */
+  margin-top: 10px;  /* konting breathing space lang sa ilalim ng header */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+
+

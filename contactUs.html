@@ -1,0 +1,73 @@
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Contact Us</title>
+       <style>
+           body {
+               font-family: Arial, sans-serif;
+               background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+               margin: 0;
+               padding: 0;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 100vh;
+           }
+           .contact-container {
+               background: white;
+               padding: 30px;
+               border-radius: 10px;
+               box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+               text-align: center;
+               max-width: 400px;
+               width: 100%;
+           }
+           .contact-info {
+               margin: 20px 0;
+           }
+           .contact-info p {
+               font-size: 18px;
+               margin: 10px 0;
+           }
+           .message {
+               font-style: italic;
+               color: #555;
+               margin-bottom: 20px;
+           }
+           .icon {
+               font-size: 24px;
+               margin-right: 10px;
+           }
+           button {
+               background-color: #28a745;
+               color: white;
+               border: none;
+               padding: 10px 20px;
+               font-size: 16px;
+               border-radius: 5px;
+               cursor: pointer;
+               transition: background-color 0.3s;
+           }
+           button:hover {
+               background-color: #218838;
+           }
+       </style>
+   </head>
+   <body>
+       <div class="contact-container">
+           <h1>Contact Us</h1>
+           <div class="message">
+               <p>We're here to help! Reach out anytime.</p>
+               <p>Feel free to call or email us for inquiries.</p>
+           </div>
+           <div class="contact-info">
+               <p><span class="icon">📞</span> Phone: +1 (123) 456-7890</p>
+               <p><span class="icon">📧</span> Email: contact@example.com</p>
+           </div>
+           <button onclick="window.history.back()">Go Back</button>
+       </div>
+   </body>
+   </html>
+   

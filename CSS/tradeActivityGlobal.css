@@ -1,0 +1,264 @@
+/* css/global.css */
+
+/* General body and font styles */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif; /* Make sure 'Inter' font is imported in your HTML head */
+    background-color: #f0f2f5; /* A light background for the whole app */
+    color: #333;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: #d1fae5;
+  color: #065f46;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* --- Logo area --- */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #34d399;
+}
+
+.app-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #065f46;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.app-name:hover {
+  color: #10b981;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ✅ Circular green icons */
+.user-icon,
+.icon-button,
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #34d399;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  position: relative;
+}
+
+.user-icon:hover,
+.icon-button:hover,
+.icon-wrapper:hover {
+  background-color: #10b981;
+}
+/* Profile Dropdown */
+.profile-dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* --- Dropdown Menu --- */
+.profile-dropdown-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 100;
+  min-width: 180px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.dropdown-menu a.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  color: #374151;
+  transition: background-color 0.2s;
+  font-size: 0.95rem;
+}
+
+.dropdown-menu a.dropdown-item:hover {
+  background-color: #f0f2f5;
+}
+
+.dropdown-menu a.dropdown-item .icon {
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+/* --- Body offset for fixed header --- */
+body {
+  padding-top: 80px;
+}
+
+/* --- Common Layout for Sections with Sidebar (Settings, Trade Activity) --- */
+.main-container {
+    display: flex;
+    padding-top: 60px; /* Adjust based on top-nav height */
+    height: calc(100vh - 60px); /* Fill remaining viewport height */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #E0FFE0; /* Light green for sidebar - Dapat ito ang kulay ng sidebar */
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+    overflow-y: auto; /* Enable scrolling for many items */
+}
+
+.sidebar-header {
+    margin-bottom: 25px; /* Inadjust ito para magkaroon ng mas malaking espasyo */
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4CAF50;
+    padding-left: 15px;
+}
+
+
+.sidebar-item {
+    padding: 10px 15px;
+    margin-bottom: 15px !important; 
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-weight: 500;
+    color: #555;
+    text-decoration: none;
+    display: block;
+}
+ul {
+    list-style: none; /* Removes bullet points */
+    padding: 0; /* Removes default padding */
+    margin: 0; /* Removes default margin */
+}
+
+li {
+    margin: 0; /* Removes default margin from list items */
+    padding: 0; /* Removes default padding from list items */
+}
+
+.sidebar-item:hover {
+    background-color: #D0FFD0; /* Lighter green on hover */
+    color: #333;
+}
+
+.sidebar-item.active {
+    background-color: #b0ffb0; /* Active item background */
+    font-weight: bold;
+    color: #111;
+}
+
+.content-area {
+    flex-grow: 1;
+    padding: 20px 40px; /* More padding for content */
+    background-color: #fdfdfd; /* Lighter background for content area */
+    overflow-y: auto;
+}
+
+.section-title {
+    /* Tailwind classes are usually applied directly in HTML or imported via Tailwind setup */
+    /* If you're not using Tailwind utility classes directly in CSS, remove 'text-2xl font-semibold mb-6' */
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 2em; /* Example if not using Tailwind's text-2xl */
+    font-weight: 600; /* Example if not using Tailwind's font-semibold */
+}
+
+/* Hide sections by default - these are used by JS */
+.settings-section, .trade-activity-section {
+    display: none;
+}
+
+/* Only show active section - these are used by JS */
+.settings-section.active, .trade-activity-section.active {
+    display: block;
+}
+
+/* Sidebar header (Transaction) margin bawas */
+.sidebar-header {
+  margin-bottom: 8px !important; /* dati 25px sa global */
+}
+
+/* Tab bar (Pending/Completed) bawas padding */
+.tab-bar {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+.messageBadge {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  background-color: #dc2626 !important; /* Tailwind red-600 */
+  color: #fff !important;
+  border-radius: 50% !important;
+  min-width: 20px !important; /* ✅ para kasya kahit 2 digits */
+  height: 20px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 4px !important; /* ✅ gumagalaw pag 2-digit */
+}
+/* ✅ Force badge text visible in all pages */
+.nav-icons .messageBadge {
+  font-size: 12px !important;
+  font-weight: bold !important;
+  line-height: 1 !important;
+  color: #fff !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}

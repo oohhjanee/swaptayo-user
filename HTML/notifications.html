@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications</title>
+  <link rel="stylesheet" href="../CSS/notifications.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="top-nav">
+        <div class="logo-area">
+            <!-- Placeholder for logo. Replace with your actual logo.png path -->
+       <a href="../HTML/homepage.html">
+  <img src="../IMAGE/logo.png" alt="SwapTayo Logo" class="header-logo cursor-pointer">
+</a>
+            <a href="../HTML/homepage.html" class="app-name">Home</a>
+        </div>
+
+        <div class="nav-icons">
+  <div class="profile-dropdown-container">
+    <div class="user-icon">
+      <i class="fas fa-user"></i>
+    </div>
+
+    <div class="dropdown-menu hidden" id="profile-dropdown-menu">
+      <a href="../HTML/profile.html" class="dropdown-item">
+        <i class="fas fa-user icon"></i> Profile
+      </a>
+      <a href="../HTML/settings.html" class="dropdown-item">
+        <i class="fas fa-cog icon"></i> Setting
+      </a>
+      <a href="../HTML/tradeActivity.html" class="dropdown-item">
+        <i class="fas fa-handshake icon"></i> Transaction
+      </a>
+      <a href="#" class="dropdown-item" id="logout-link">
+        <i class="fas fa-sign-out-alt icon"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <a href="../HTML/message.html" class="icon-button relative" id="message-icon-link">
+    <i class="fas fa-envelope nav-icon"></i>
+    <span id="messageBadgeNotif"
+      class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full 
+             w-5 h-5 flex items-center justify-center hidden">
+    </span>
+  </a>
+
+  <a href="../HTML/notifications.html" class="icon-button relative">
+    <i class="fas fa-bell nav-icon"></i>
+    <span id="notifBadgeNotif"
+      class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full 
+             w-5 h-5 flex items-center justify-center">
+    </span>
+  </a>
+</div>
+
+    </header>
+
+     <section class="notif-header">
+    <h2>Notifications</h2>
+    <div class="notif-controls">
+        <input type="text" id="notifSearch" placeholder="Search notifications...">
+        <select id="notifFilter">
+            <option value="all">All</option>
+            <option value="unread">Unread</option>
+            <option value="read">Read</option>
+            <option value="announcement">Announcement</option>
+            <option value="trade_request">Trade Request</option>
+            <option value="admin_review">Admin Action</option>
+        </select>
+    </div>
+</section>
+
+<div id="ratingModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Rate our system</h2>
+        <div class="stars">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <button id="submitRating">Submit</button>
+    </div>
+</div>
+
+    <!-- Notification List -->
+<main class="notif-container" id="notifList">
+    <!-- Notifications will load here dynamically via notification.js -->
+</main>
+
+<script src="https://swaptayo.com:3000/socket.io/socket.io.js"></script>
+<script src="../JS/notification.js"></script>
+ <script src="../JS/navbar_badge.js"></script
+
+
+
+</body>
+</html>

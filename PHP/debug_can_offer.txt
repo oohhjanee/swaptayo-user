@@ -1,0 +1,17 @@
+{
+    "user_id": "1065",
+    "services": [
+        {
+            "service_name": "Battery Replacement",
+            "category_id": 2
+        },
+        {
+            "service_name": "Screen Replacement",
+            "category_id": 2
+        },
+        {
+            "service_name": "Fix Smart Tv",
+            "category_id": 2
+        }
+    ]
+}

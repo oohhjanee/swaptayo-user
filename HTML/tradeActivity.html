@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Activity - SwapTayo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/tradeActivityGlobal.css">
+    <link rel="stylesheet" href="../CSS/tradeActivity.css">
+    <style>
+        
+       
+    </style>
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const userIcon = document.querySelector(".user-icon");
+  const dropdownMenu = document.getElementById("profile-dropdown-menu");
+
+  if (userIcon && dropdownMenu) {
+    userIcon.addEventListener("click", () => {
+      dropdownMenu.classList.toggle("hidden");
+    });
+
+    // Optional: para mag-close pag nag-click sa labas
+    document.addEventListener("click", (event) => {
+      if (!userIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
+        dropdownMenu.classList.add("hidden");
+      }
+    });
+  }
+});
+</script>
+
+<body class="font-['Inter']">
+
+<header class="top-nav">
+    <div class="logo-area">
+        <a href="../HTML/homepage.html">
+  <img src="../IMAGE/logo.png" alt="SwapTayo Logo" class="header-logo cursor-pointer">
+</a>
+        <a href="../HTML/homepage.html" class="app-name">Home</a> 
+    </div>
+
+   <div class="nav-icons">
+    <div class="profile-dropdown-container">
+        <!-- Pinalitan ko yung i-tag ng div -->
+        <div class="user-icon">
+  <i class="fas fa-user"></i>
+</div>
+
+                    <div class="dropdown-menu hidden" id="profile-dropdown-menu">
+                        <a href="../HTML/profile.html" class="dropdown-item">
+                            <i class="fas fa-user icon"></i> Profile
+                        </a>
+                        <a href="../HTML/settings.html" class="dropdown-item">
+                            <i class="fas fa-cog icon"></i> Setting
+                        </a>
+                        <a href="../HTML/tradeActivity.html" class="dropdown-item">
+                            <i class="fas fa-handshake icon"></i> Transaction
+                        </a>
+                        <a href="#" id="logoutBtn" class="dropdown-item">
+  <i class="fas fa-sign-out-alt icon"></i> Logout
+</a>
+
+                    </div>
+                </div>
+                 <a href="../HTML/message.html" class="icon-button relative">
+  <i class="fas fa-envelope nav-icon"></i>
+  <span class="messageBadge
+             hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full
+             w-5 h-5 flex items-center justify-center">
+  </span>
+</a>
+
+<a href="../HTML/notifications.html" class="icon-wrapper relative">
+    <i class="fas fa-bell nav-icon"></i>
+    <span id="notifBadgeProfile"
+          class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full 
+                 w-5 h-5 flex items-center justify-center">
+    </span>
+</a>
+
+            </div>
+
+</header>
+
+<div class="main-container flex flex-col lg:flex-row min-h-[calc(100vh-64px)]">
+
+  <!-- Sidebar -->
+  <aside class="sidebar w-full lg:w-64 bg-green-100 p-4 flex flex-col">
+    <div class="sidebar-header mb-2 text-xl font-bold text-gray-700 text-center lg:text-left">
+      Transaction
+    </div>
+  </aside>
+
+  <!-- Transaction content -->
+  <section class="flex-1 flex flex-col">
+    
+    <!-- Tabs -->
+<div class="flex justify-around border-b bg-white px-2 sm:px-6 py-2">
+  <button id="tab-pending" 
+          class="flex-1 py-2 font-semibold text-yellow-600 border-b-4 border-yellow-500 text-center">
+    ⏳ Pending
+  </button>
+  <button id="tab-completed" 
+          class="flex-1 py-2 font-semibold text-green-600 text-center">
+    ✅ Completed
+  </button>
+</div>
+
+    <!-- Transaction lists -->
+    <div class="flex-1 overflow-y-auto p-2 sm:p-6 bg-gray-50">
+      <div id="pending-list" class="space-y-3 sm:space-y-4">
+        <div class="no-items-message text-gray-500 italic">No pending transactions.</div>
+      </div>
+      <div id="completed-list" class="space-y-3 sm:space-y-4 hidden">
+        <div class="no-items-message text-gray-500 italic">No completed transactions.</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+</div>
+
+  </section>
+</div>
+
+    <script src="https://swaptayo.com:3000/socket.io/socket.io.js"></script>
+    <script src="../JS/tradeActivity.js"></script>
+    <script src="../JS/navbar_badge.js"></script>
+
+
+    <div id="ratingModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Rate our system</h2>
+        <div class="stars">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <button id="submitRating">Submit</button>
+    </div>
+</div>
+
+<!-- USER RATING MODAL (pang-trade, not system logout) -->
+<div id="userRatingModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Rate Me</h2>
+    <p class="text-gray-600 mb-3">How was your trade with this user?</p>
+    <div class="stars">
+      <span class="user-star" data-value="1">&#9733;</span>
+      <span class="user-star" data-value="2">&#9733;</span>
+      <span class="user-star" data-value="3">&#9733;</span>
+      <span class="user-star" data-value="4">&#9733;</span>
+      <span class="user-star" data-value="5">&#9733;</span>
+    </div>
+    <button id="submitUserRating">Submit</button>
+  </div>
+</div>
+
+
+</body>
+</html>

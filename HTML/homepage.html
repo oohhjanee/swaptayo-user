@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwapTayo - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/CSS/global_header.css">
+    <link rel="stylesheet" href="/CSS/homepage.css">
+</head>
+
+<body class="bg-gray-100 font-['Inter']">
+
+    <div class="main-container">
+        <header class="top-nav">
+            <div class="logo-area">
+                <img src="../IMAGE/logo.png" alt="SwapTayo Logo" class="header-logo">
+                <span class="app-name">Home</span>
+            </div>
+
+            <div class="nav-icons">
+                <div class="profile-dropdown-container">
+                    <div class="user-icon"></div>
+
+                    <div class="dropdown-menu hidden" id="profile-dropdown-menu">
+                        <a href="../HTML/profile.html" class="dropdown-item">
+                            <i class="fas fa-user icon"></i> Profile
+                        </a>
+
+                        <a href="../HTML/settings.html" class="dropdown-item">
+                            <i class="fas fa-cog icon"></i> Setting
+                        </a>
+                        <a href="../HTML/tradeActivity.html" class="dropdown-item">
+                            <i class="fas fa-handshake icon"></i> Transaction
+                        </a>
+
+                        <div id="logout-link" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt icon"></i> Logout
+                        </div>
+
+                    </div>
+                </div>
+<a href="../HTML/message.html" class="icon-button relative">
+  <i class="fas fa-envelope nav-icon"></i>
+  <span class="messageBadge
+             hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full
+             w-5 h-5 flex items-center justify-center">
+  </span>
+</a>
+                <a href="notifications.html" class="icon-button">
+                    <i class="fas fa-bell nav-icon"></i> 
+                </a>
+            </div>
+        </header>
+
+        <section class="search-filter-bar">
+            <label for="search_input" class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search_input" name="search_query" placeholder="Search" class="search-input">
+            </label>
+            <div class="filter-location-wrapper">
+                <button class="filter-button" id="open-filter-modal"> <i class="fas fa-bars filter-icon"></i>
+                </button>
+                
+            </div>
+        </section>
+
+        <section class="service-cards-section">
+            <div class="service-cards-grid" id="service-cards-grid">
+            </div>
+        </section>
+    </div>
+
+    <div class="filter-modal-overlay hidden" id="filter-modal-overlay">
+        <div class="filter-modal-content">
+            <h3 class="modal-title">Filters for Post</h3>
+
+<div class="filter-group">
+  <label for="user_location_input" class="filter-label">Your location</label>
+  <div class="location-input-container">
+    <i class="fas fa-map-marker-alt location-icon"></i>
+    <input type="text" id="user_location_input" name="user_location" 
+           value="Luyos, Tanauan City, Batangas" class="location-text" readonly>
+  </div>
+</div>
+
+
+            <div class="filter-group">
+                <label for="distance-slider" class="filter-label">Distance</label>
+                <div class="distance-slider-container">
+                    <input type="range" id="distance-slider" min="0" max="15" value="5" step="0.1">
+                    <span id="distance-value" class="distance-value">5 km</span>
+
+                </div>
+            </div>
+            
+            <select id="categories-dropdown" name="category" class="categories-dropdown">
+                <option value="all">All Categories</option>
+                <option value="1">Writing</option>
+                <option value="2">Graphic Design</option>
+                <option value="3">Arts</option>
+                <option value="4">Household Living</option>
+                <option value="5">Repair</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button class="clear-all-button" id="clear-all-filters">Clear All</button>
+                <button class="apply-button" id="apply-filters">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-message-box hidden"></div>
+<script src="https://swaptayo.com:3000/socket.io/socket.io.js"></script>
+    <script src="../JS/homepage.js"></script>
+    <script src="../JS/usericon.js"></script>
+    <script src="../JS/navbar_badge.js"></script>
+    <div id="ratingModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Rate our system</h2>
+        <div class="stars">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+        </div>
+        <button id="submitRating">Submit</button>
+    </div>
+</div>
+
+<!-- View More Modal -->
+<div id="viewMoreModal" class="modal hidden">
+  <div class="modal-content wide">
+      <span class="close">&times;</span>
+      <div id="viewMoreDetails"></div>
+  </div>
+</div>
+
+
+</body>
+</html>

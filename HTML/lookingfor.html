@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwapTayo - What Are You Looking For?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/CSS/lookingfor.css">
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 via-white to-green-100 font-['Inter']">
+
+
+    <!-- The signup-panel itself will be centered by the body's flex properties -->
+     <div class="signup-panel w-full max-w-4xl bg-white rounded-2xl shadow-xl p-10">
+<h1 class="text-3xl font-extrabold text-gray-800 text-center mb-2">SIGN UP</h1>
+<p class="text-center text-gray-500 mb-8">What services your needed?</p>
+
+
+<div class="mb-4 flex w-fit items-center gap-4 bg-green-50 px-4 py-2 rounded-lg shadow-sm border border-green-200">
+  <label class="flex items-center gap-2 cursor-pointer text-green-700 font-medium">
+    <input id="selectAll" type="checkbox" class="h-5 w-5 rounded border-green-400 text-green-600 focus:ring-green-500">
+    <span class="text-base">Select all</span>
+  </label>
+  <button id="clearAll" type="button" class="text-green-600 text-sm font-semibold hover:underline hover:text-green-800">
+    Clear
+  </button>
+</div>
+
+
+
+
+        <!-- Container for service buttons, styled as a grid in lookingfor.css -->
+        <div id="serviceButtons" class="services-grid">
+            <button type="button" class="service-button" data-service="Document Proofreading" data-category-id="1">Document Proofreading</button>
+            <button type="button" class="service-button" data-service="Poem Writing" data-category-id="1">Poem Writing</button>
+            <button type="button" class="service-button" data-service="Story Writing" data-category-id="1">Story Writing</button>
+            <button type="button" class="service-button" data-service="Graphic Design" data-category-id="1">Content Writing</button>
+            <button type="button" class="service-button" data-service="Blog Writing" data-category-id="1">Blog Writing</button>
+            <button type="button" class="service-button" data-service="Spoken Poetry" data-category-id="1">Spoken Poetry</button>
+            <button type="button" class="service-button" data-service="Script Writing" data-category-id="1">Script Writing</button>
+            <button type="button" class="service-button" data-service="Song Lyric writing" data-category-id="1">Song Lyric writing</button>
+            <button type="button" class="service-button" data-service="Graphic Design" data-category-id="2">Graphic Design</button>
+            <button type="button" class="service-button" data-service="UI/UX Design" data-category-id="2">UI/UX Design</button>
+            <button type="button" class="service-button" data-service="Video Editing" data-category-id="2">Video Editing</button>
+            <button type="button" class="service-button" data-service="Photo Editing" data-category-id="2">Photo Editing</button>
+            <button type="button" class="service-button" data-service="Poster Design" data-category-id="2">Poster Design</button>
+            <button type="button" class="service-button" data-service="Flyer Design" data-category-id="2">Flyer Design</button>
+            <button type="button" class="service-button" data-service="Banners Design" data-category-id="2">Banners Design</button>
+            <button type="button" class="service-button" data-service="Logo Design" data-category-id="2">Logo Design</button>
+            <button type="button" class="service-button" data-service="Infographic Design" data-category-id="2">Infographic Design</button>
+            <button type="button" class="service-button" data-service="Resume Builder" data-category-id="2">Resume Builder</button>
+            <button type="button" class="service-button" data-service="Photography Session" data-category-id="3">Photography Session</button>
+            <button type="button" class="service-button" data-service="Art Comission" data-category-id="3">Art Comission</button>
+            <button type="button" class="service-button" data-service="Handicraft" data-category-id="3">Handicraft</button>
+            <button type="button" class="service-button" data-service="Tailoring" data-category-id="3">Tailoring</button>
+            <button type="button" class="service-button" data-service="Eventhosting" data-category-id="3">Event Hosting</button>
+            <button type="button" class="service-button" data-service="Shoe Repair" data-category-id="5">Shoe Repair</button>
+            <button type="button" class="service-button" data-service="Bag Repair" data-category-id="5">Bag Repair</button>
+            <button type="button" class="service-button" data-service="Watch battery Replacement" data-category-id="5">Watch battery Replacement</button>
+            <button type="button" class="service-button" data-service="Umbrella Replacement" data-category-id="5">Umbrella Repair</button>
+            <button type="button" class="service-button" data-service="Clothing Alterations" data-category-id="5">Clothing Alterations</button>
+            <button type="button" class="service-button" data-service="Furniture Fixing" data-category-id="5">Furniture Fixing</button>
+            <button type="button" class="service-button" data-service="Bicycle Repair" data-category-id="5">Bicycle Repair</button>
+            <button type="button" class="service-button" data-service="Walking Pet" data-category-id="4">Walking Pet</button>
+            <button type="button" class="service-button" data-service="Laundry" data-category-id="4">Laundry</button>
+            <button type="button" class="service-button" data-service="Car Washing" data-category-id="4">Car Washing</button>
+            <button type="button" class="service-button" data-service="Screen Replacement" data-category-id="2">Screen Replacement</button>
+            <button type="button" class="service-button" data-service="Battery Replacement" data-category-id="2">Battery Replacement</button>
+            <button type="button" class="service-button" data-service="Screen Replacement" data-category-id="2">Screen Replacement</button>
+            <button type="button" class="service-button" data-service="Fix Smart Tv" data-category-id="2">Fix Smart Tv</button>
+            <button type="button" class="service-button" data-service="Fix Tv Remote" data-category-id="2">Fix Tv Remote</button>
+            <button type="button" class="service-button" data-service="Fix Washing Machine" data-category-id="2">Fix Washing Machine</button>
+            <button type="button" class="service-button" data-service="Fix Refrigerator" data-category-id="2">Fix Refrigerator</button>
+            <button type="button" class="service-button" data-service="Fix Smart Device" data-category-id="2">Fix Smart Device</button>
+            <button type="button" class="service-button" data-service="Fix Overheating console" data-category-id="2">Fix Overheating Console</button>
+            <button type="button" class="service-button" data-service="Fix Smart Device" data-category-id="2">Fix Smart Device</button>
+            <button type="button" class="service-button" data-service="Door Lock Repair" data-category-id="5">Door Lock Repair</button>
+            <button type="button" class="service-button" data-service="Bag Repair" data-category-id="5">Bag Repair</button>
+            <button type="button" class="service-button" data-service="Electric Fan Repair" data-category-id="5">Electric Fan Repair</button>
+            <button type="button" class="service-button" data-service="Restore Leather Belt" data-category-id="5">Restore Leather Belt</button>
+            <button type="button" class="service-button" data-service="Bag Repair" data-category-id="5">Bag Repair</button>
+            <button type="button" class="service-button" data-service="Patch Torn Clothes" data-category-id="5">Patch Torn Clothes</button>
+            
+
+
+            
+
+        </div>
+
+        <!-- Navigation buttons (SKIP/NEXT) -->
+        <div class="navigation-buttons">
+            <button id="skipBtn" class="nav-button skip-button">SKIP</button>
+            <button id="nextBtn" class="nav-button next-button">NEXT</button>
+        </div>
+    </div>
+
+    <script src="../JS/lookingfor.js"></script>
+</body>
+</html>
